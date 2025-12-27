@@ -1787,8 +1787,10 @@ function GroupEnumUnitsInRange(_C: Context, L: lua_State): number {
   void(_whichGroup);
   _whichGroup;
   const _x = luaL_checknumber(L, 2);
+  void(_x);
   _x;
   const _y = luaL_checknumber(L, 3);
+  void(_y);
   _y;
   const _radius = luaL_checknumber(L, 4);
   const _filter = lua_touserdata(L, 5);
@@ -1819,8 +1821,10 @@ function GroupEnumUnitsInRangeCounted(_C: Context, L: lua_State): number {
   void(_whichGroup);
   _whichGroup;
   const _x = luaL_checknumber(L, 2);
+  void(_x);
   _x;
   const _y = luaL_checknumber(L, 3);
+  void(_y);
   _y;
   const _radius = luaL_checknumber(L, 4);
   const _filter = lua_touserdata(L, 5);
@@ -2316,8 +2320,10 @@ function RegionClearRect(_C: Context, L: lua_State): number {
 function RegionAddCell(_C: Context, L: lua_State): number {
   const _whichRegion = lua_touserdata(L, 1);
   const _x = luaL_checknumber(L, 2);
+  void(_x);
   _x;
   const _y = luaL_checknumber(L, 3);
+  void(_y);
   _y;
   console.warn('RegionAddCell was called but is not implemented :(');
   return 0;
@@ -2340,8 +2346,10 @@ function RegionAddCellAtLoc(_C: Context, L: lua_State): number {
 function RegionClearCell(_C: Context, L: lua_State): number {
   const _whichRegion = lua_touserdata(L, 1);
   const _x = luaL_checknumber(L, 2);
+  void(_x);
   _x;
   const _y = luaL_checknumber(L, 3);
+  void(_y);
   _y;
   console.warn('RegionClearCell was called but is not implemented :(');
   return 0;
@@ -2438,8 +2446,10 @@ function IsUnitInRegion(_C: Context, L: lua_State): number {
 function IsPointInRegion(_C: Context, L: lua_State): number {
   const _whichRegion = lua_touserdata(L, 1);
   const _x = luaL_checknumber(L, 2);
+  void(_x);
   _x;
   const _y = luaL_checknumber(L, 3);
+  void(_y);
   _y;
   console.warn('IsPointInRegion was called but is not implemented :(');
   lua_pushboolean(L, false);
@@ -4015,8 +4025,10 @@ function GetTriggerWidget(_C: Context, L: lua_State): number {
 function CreateDestructable(_C: Context, L: lua_State): number {
   const _objectid = luaL_checkinteger(L, 1);
   const _x = luaL_checknumber(L, 2);
+  void(_x);
   _x;
   const _y = luaL_checknumber(L, 3);
+  void(_y);
   _y;
   const _face = luaL_checknumber(L, 4);
   void(_face);
@@ -4033,10 +4045,13 @@ function CreateDestructable(_C: Context, L: lua_State): number {
 function CreateDestructableZ(_C: Context, L: lua_State): number {
   const _objectid = luaL_checkinteger(L, 1);
   const _x = luaL_checknumber(L, 2);
+  void(_x);
   _x;
   const _y = luaL_checknumber(L, 3);
+  void(_y);
   _y;
   const _z = luaL_checknumber(L, 4);
+  void(_z);
   _z;
   const _face = luaL_checknumber(L, 5);
   const _scale = luaL_checknumber(L, 6);
@@ -4052,8 +4067,10 @@ function CreateDestructableZ(_C: Context, L: lua_State): number {
 function CreateDeadDestructable(_C: Context, L: lua_State): number {
   const _objectid = luaL_checkinteger(L, 1);
   const _x = luaL_checknumber(L, 2);
+  void(_x);
   _x;
   const _y = luaL_checknumber(L, 3);
+  void(_y);
   _y;
   const _face = luaL_checknumber(L, 4);
   void(_face);
@@ -4070,10 +4087,13 @@ function CreateDeadDestructable(_C: Context, L: lua_State): number {
 function CreateDeadDestructableZ(_C: Context, L: lua_State): number {
   const _objectid = luaL_checkinteger(L, 1);
   const _x = luaL_checknumber(L, 2);
+  void(_x);
   _x;
   const _y = luaL_checknumber(L, 3);
+  void(_y);
   _y;
   const _z = luaL_checknumber(L, 4);
+  void(_z);
   _z;
   const _face = luaL_checknumber(L, 5);
   const _scale = luaL_checknumber(L, 6);
@@ -4303,8 +4323,10 @@ function GetTriggerDestructable(_C: Context, L: lua_State): number {
 function CreateItem(_C: Context, L: lua_State): number {
   const _itemid = luaL_checkinteger(L, 1);
   const _x = luaL_checknumber(L, 2);
+  void(_x);
   _x;
   const _y = luaL_checknumber(L, 3);
+  void(_y);
   _y;
   console.warn('CreateItem was called but is not implemented :(');
   lua_pushlightuserdata(L, { name: 'FAKE' });
@@ -4372,8 +4394,10 @@ function GetItemY(_C: Context, L: lua_State): number {
 function SetItemPosition(_C: Context, L: lua_State): number {
   const _i = lua_touserdata(L, 1);
   const _x = luaL_checknumber(L, 2);
+  void(_x);
   _x;
   const _y = luaL_checknumber(L, 3);
+  void(_y);
   _y;
   console.warn('SetItemPosition was called but is not implemented :(');
   return 0;
@@ -5421,6 +5445,7 @@ function AddHeroXP(_C: Context, L: lua_State): number {
 function SetHeroLevel(_C: Context, L: lua_State): number {
   const _whichHero = lua_touserdata(L, 1);
   const _level = luaL_checkinteger(L, 2);
+  void(_level);
   _level;
   const _showEyeCandy = lua_toboolean(L, 3);
   console.warn('SetHeroLevel was called but is not implemented :(');
@@ -5543,6 +5568,7 @@ function SetUnitAbilityLevel(_C: Context, L: lua_State): number {
   _whichUnit;
   const _abilcode = luaL_checkinteger(L, 2);
   const _level = luaL_checkinteger(L, 3);
+  void(_level);
   _level;
   console.warn('SetUnitAbilityLevel was called but is not implemented :(');
   lua_pushinteger(L, 0);
@@ -5555,8 +5581,10 @@ function SetUnitAbilityLevel(_C: Context, L: lua_State): number {
 function ReviveHero(_C: Context, L: lua_State): number {
   const _whichHero = lua_touserdata(L, 1);
   const _x = luaL_checknumber(L, 2);
+  void(_x);
   _x;
   const _y = luaL_checknumber(L, 3);
+  void(_y);
   _y;
   const _doEyecandy = lua_toboolean(L, 4);
   console.warn('ReviveHero was called but is not implemented :(');
@@ -6361,8 +6389,10 @@ function IsUnitInRangeXY(_C: Context, L: lua_State): number {
   _whichUnit;
   _whichUnit;
   const _x = luaL_checknumber(L, 2);
+  void(_x);
   _x;
   const _y = luaL_checknumber(L, 3);
+  void(_y);
   _y;
   const _distance = luaL_checknumber(L, 4);
   console.warn('IsUnitInRangeXY was called but is not implemented :(');
@@ -7228,8 +7258,10 @@ function WaygateGetDestinationY(_C: Context, L: lua_State): number {
 function WaygateSetDestination(_C: Context, L: lua_State): number {
   const _waygate = lua_touserdata(L, 1);
   const _x = luaL_checknumber(L, 2);
+  void(_x);
   _x;
   const _y = luaL_checknumber(L, 3);
+  void(_y);
   _y;
   console.warn('WaygateSetDestination was called but is not implemented :(');
   return 0;
@@ -10116,8 +10148,10 @@ function ItemPoolRemoveItemType(_C: Context, L: lua_State): number {
 function PlaceRandomItem(_C: Context, L: lua_State): number {
   const _whichItemPool = lua_touserdata(L, 1);
   const _x = luaL_checknumber(L, 2);
+  void(_x);
   _x;
   const _y = luaL_checknumber(L, 3);
+  void(_y);
   _y;
   console.warn('PlaceRandomItem was called but is not implemented :(');
   lua_pushlightuserdata(L, { name: 'FAKE' });
@@ -10160,6 +10194,7 @@ function ChooseRandomItem(_C: Context, L: lua_State): number {
 function ChooseRandomItemEx(_C: Context, L: lua_State): number {
   const _whichType = lua_touserdata(L, 1);
   const _level = luaL_checkinteger(L, 2);
+  void(_level);
   _level;
   console.warn('ChooseRandomItemEx was called but is not implemented :(');
   lua_pushinteger(L, 0);
@@ -10233,8 +10268,10 @@ function SetTerrainFogEx(_C: Context, L: lua_State): number {
 function DisplayTextToPlayer(_C: Context, L: lua_State): number {
   const _toPlayer = lua_touserdata(L, 1);
   const _x = luaL_checknumber(L, 2);
+  void(_x);
   _x;
   const _y = luaL_checknumber(L, 3);
+  void(_y);
   _y;
   const _message = luaL_checkstring(L, 4);
   console.warn('DisplayTextToPlayer was called but is not implemented :(');
@@ -10247,8 +10284,10 @@ function DisplayTextToPlayer(_C: Context, L: lua_State): number {
 function DisplayTimedTextToPlayer(_C: Context, L: lua_State): number {
   const _toPlayer = lua_touserdata(L, 1);
   const _x = luaL_checknumber(L, 2);
+  void(_x);
   _x;
   const _y = luaL_checknumber(L, 3);
+  void(_y);
   _y;
   const _duration = luaL_checknumber(L, 4);
   const _message = luaL_checkstring(L, 5);
@@ -10262,8 +10301,10 @@ function DisplayTimedTextToPlayer(_C: Context, L: lua_State): number {
 function DisplayTimedTextFromPlayer(_C: Context, L: lua_State): number {
   const _toPlayer = lua_touserdata(L, 1);
   const _x = luaL_checknumber(L, 2);
+  void(_x);
   _x;
   const _y = luaL_checknumber(L, 3);
+  void(_y);
   _y;
   const _duration = luaL_checknumber(L, 4);
   const _message = luaL_checkstring(L, 5);
@@ -10567,8 +10608,10 @@ function SetTextTagText(_C: Context, L: lua_State): number {
 function SetTextTagPos(_C: Context, L: lua_State): number {
   const _t = lua_touserdata(L, 1);
   const _x = luaL_checknumber(L, 2);
+  void(_x);
   _x;
   const _y = luaL_checknumber(L, 3);
+  void(_y);
   _y;
   const _heightOffset = luaL_checknumber(L, 4);
   console.warn('SetTextTagPos was called but is not implemented :(');
@@ -10766,8 +10809,10 @@ function EnableSelect(_C: Context, L: lua_State): number {
 function CreateTrackable(_C: Context, L: lua_State): number {
   const _trackableModelPath = luaL_checkstring(L, 1);
   const _x = luaL_checknumber(L, 2);
+  void(_x);
   _x;
   const _y = luaL_checknumber(L, 3);
+  void(_y);
   _y;
   const _facing = luaL_checknumber(L, 4);
   console.warn('CreateTrackable was called but is not implemented :(');
@@ -11910,8 +11955,10 @@ function CameraSetupGetField(_C: Context, L: lua_State): number {
 function CameraSetupSetDestPosition(_C: Context, L: lua_State): number {
   const _whichSetup = lua_touserdata(L, 1);
   const _x = luaL_checknumber(L, 2);
+  void(_x);
   _x;
   const _y = luaL_checknumber(L, 3);
+  void(_y);
   _y;
   const _duration = luaL_checknumber(L, 4);
   console.warn('CameraSetupSetDestPosition was called but is not implemented :(');
@@ -12511,10 +12558,13 @@ function SetSoundConeAngles(_C: Context, L: lua_State): number {
 function SetSoundConeOrientation(_C: Context, L: lua_State): number {
   const _soundHandle = lua_touserdata(L, 1);
   const _x = luaL_checknumber(L, 2);
+  void(_x);
   _x;
   const _y = luaL_checknumber(L, 3);
+  void(_y);
   _y;
   const _z = luaL_checknumber(L, 4);
+  void(_z);
   _z;
   // Intentionally unused parameters
   void _soundHandle;
@@ -12531,10 +12581,13 @@ function SetSoundConeOrientation(_C: Context, L: lua_State): number {
 function SetSoundPosition(_C: Context, L: lua_State): number {
   const _soundHandle = lua_touserdata(L, 1);
   const _x = luaL_checknumber(L, 2);
+  void(_x);
   _x;
   const _y = luaL_checknumber(L, 3);
+  void(_y);
   _y;
   const _z = luaL_checknumber(L, 4);
+  void(_z);
   _z;
   console.warn('SetSoundPosition was called but is not implemented :(');
   return 0;
@@ -12546,10 +12599,13 @@ function SetSoundPosition(_C: Context, L: lua_State): number {
 function SetSoundVelocity(_C: Context, L: lua_State): number {
   const _soundHandle = lua_touserdata(L, 1);
   const _x = luaL_checknumber(L, 2);
+  void(_x);
   _x;
   const _y = luaL_checknumber(L, 3);
+  void(_y);
   _y;
   const _z = luaL_checknumber(L, 4);
+  void(_z);
   _z;
   console.warn('SetSoundVelocity was called but is not implemented :(');
   return 0;
@@ -12970,8 +13026,10 @@ function TerrainDeformStopAll(_C: Context, _L: lua_State): number {
 function AddSpecialEffect(_C: Context, L: lua_State): number {
   const _modelName = luaL_checkstring(L, 1);
   const _x = luaL_checknumber(L, 2);
+  void(_x);
   _x;
   const _y = luaL_checknumber(L, 3);
+  void(_y);
   _y;
   console.warn('AddSpecialEffect was called but is not implemented :(');
   lua_pushlightuserdata(L, { name: 'FAKE' });
@@ -13473,10 +13531,13 @@ function SetImagePosition(_C: Context, L: lua_State): number {
   const _whichImage = lua_touserdata(L, 1);
   _whichImage;
   const _x = luaL_checknumber(L, 2);
+  void(_x);
   _x;
   const _y = luaL_checknumber(L, 3);
+  void(_y);
   _y;
   const _z = luaL_checknumber(L, 4);
+  void(_z);
   _z;
   console.warn('SetImagePosition was called but is not implemented :(');
   return 0;
@@ -13645,8 +13706,10 @@ function SetBlight(_C: Context, L: lua_State): number {
   _whichPlayer;
   _whichPlayer;
   const _x = luaL_checknumber(L, 2);
+  void(_x);
   _x;
   const _y = luaL_checknumber(L, 3);
+  void(_y);
   _y;
   const _radius = luaL_checknumber(L, 4);
   const _addBlight = lua_toboolean(L, 5);
@@ -13680,8 +13743,10 @@ function SetBlightPoint(_C: Context, L: lua_State): number {
   _whichPlayer;
   _whichPlayer;
   const _x = luaL_checknumber(L, 2);
+  void(_x);
   _x;
   const _y = luaL_checknumber(L, 3);
+  void(_y);
   _y;
   const _addBlight = lua_toboolean(L, 4);
   void(_addBlight);
@@ -13713,8 +13778,10 @@ function CreateBlightedGoldmine(_C: Context, L: lua_State): number {
   const _id = lua_touserdata(L, 1);
   void(_id);
   const _x = luaL_checknumber(L, 2);
+  void(_x);
   _x;
   const _y = luaL_checknumber(L, 3);
+  void(_y);
   _y;
   const _face = luaL_checknumber(L, 4);
   void(_face);
@@ -14044,11 +14111,13 @@ function BlzGetTriggerPlayerMouseButton(_C: Context, L: lua_State): number {
  */
 function BlzSetAbilityTooltip(_C: Context, L: lua_State): number {
   const _abilCode = luaL_checkinteger(L, 1);
+  void(_abilCode);
   _abilCode;
   _abilCode;
   const _tooltip = luaL_checkstring(L, 2);
   _tooltip;
   const _level = luaL_checkinteger(L, 3);
+  void(_level);
   _level;
   console.warn('BlzSetAbilityTooltip was called but is not implemented :(');
   return 0;
@@ -14059,11 +14128,13 @@ function BlzSetAbilityTooltip(_C: Context, L: lua_State): number {
  */
 function BlzSetAbilityActivatedTooltip(_C: Context, L: lua_State): number {
   const _abilCode = luaL_checkinteger(L, 1);
+  void(_abilCode);
   _abilCode;
   _abilCode;
   const _tooltip = luaL_checkstring(L, 2);
   _tooltip;
   const _level = luaL_checkinteger(L, 3);
+  void(_level);
   _level;
   console.warn('BlzSetAbilityActivatedTooltip was called but is not implemented :(');
   return 0;
@@ -14074,11 +14145,13 @@ function BlzSetAbilityActivatedTooltip(_C: Context, L: lua_State): number {
  */
 function BlzSetAbilityExtendedTooltip(_C: Context, L: lua_State): number {
   const _abilCode = luaL_checkinteger(L, 1);
+  void(_abilCode);
   _abilCode;
   _abilCode;
   const _ExtendedTooltip = luaL_checkstring(L, 2);
   _ExtendedTooltip;
   const _level = luaL_checkinteger(L, 3);
+  void(_level);
   _level;
   console.warn('BlzSetAbilityExtendedTooltip was called but is not implemented :(');
   return 0;
@@ -14089,11 +14162,13 @@ function BlzSetAbilityExtendedTooltip(_C: Context, L: lua_State): number {
  */
 function BlzSetAbilityActivatedExtendedTooltip(_C: Context, L: lua_State): number {
   const _abilCode = luaL_checkinteger(L, 1);
+  void(_abilCode);
   _abilCode;
   _abilCode;
   const _ExtendedTooltip = luaL_checkstring(L, 2);
   _ExtendedTooltip;
   const _level = luaL_checkinteger(L, 3);
+  void(_level);
   _level;
   console.warn('BlzSetAbilityActivatedExtendedTooltip was called but is not implemented :(');
   return 0;
@@ -14104,11 +14179,13 @@ function BlzSetAbilityActivatedExtendedTooltip(_C: Context, L: lua_State): numbe
  */
 function BlzSetAbilityResearchTooltip(_C: Context, L: lua_State): number {
   const _abilCode = luaL_checkinteger(L, 1);
+  void(_abilCode);
   _abilCode;
   _abilCode;
   const _researchTooltip = luaL_checkstring(L, 2);
   _researchTooltip;
   const _level = luaL_checkinteger(L, 3);
+  void(_level);
   _level;
   console.warn('BlzSetAbilityResearchTooltip was called but is not implemented :(');
   return 0;
@@ -14119,11 +14196,13 @@ function BlzSetAbilityResearchTooltip(_C: Context, L: lua_State): number {
  */
 function BlzSetAbilityResearchExtendedTooltip(_C: Context, L: lua_State): number {
   const _abilCode = luaL_checkinteger(L, 1);
+  void(_abilCode);
   _abilCode;
   _abilCode;
   const _researchExtendedTooltip = luaL_checkstring(L, 2);
   _researchExtendedTooltip;
   const _level = luaL_checkinteger(L, 3);
+  void(_level);
   _level;
   console.warn('BlzSetAbilityResearchExtendedTooltip was called but is not implemented :(');
   return 0;
@@ -14134,9 +14213,11 @@ function BlzSetAbilityResearchExtendedTooltip(_C: Context, L: lua_State): number
  */
 function BlzGetAbilityTooltip(_C: Context, L: lua_State): number {
   const _abilCode = luaL_checkinteger(L, 1);
+  void(_abilCode);
   _abilCode;
   _abilCode;
   const _level = luaL_checkinteger(L, 2);
+  void(_level);
   _level;
   console.warn('BlzGetAbilityTooltip was called but is not implemented :(');
   lua_pushstring(L, '');
@@ -14148,9 +14229,11 @@ function BlzGetAbilityTooltip(_C: Context, L: lua_State): number {
  */
 function BlzGetAbilityActivatedTooltip(_C: Context, L: lua_State): number {
   const _abilCode = luaL_checkinteger(L, 1);
+  void(_abilCode);
   _abilCode;
   _abilCode;
   const _level = luaL_checkinteger(L, 2);
+  void(_level);
   _level;
   console.warn('BlzGetAbilityActivatedTooltip was called but is not implemented :(');
   lua_pushstring(L, '');
@@ -14162,9 +14245,11 @@ function BlzGetAbilityActivatedTooltip(_C: Context, L: lua_State): number {
  */
 function BlzGetAbilityExtendedTooltip(_C: Context, L: lua_State): number {
   const _abilCode = luaL_checkinteger(L, 1);
+  void(_abilCode);
   _abilCode;
   _abilCode;
   const _level = luaL_checkinteger(L, 2);
+  void(_level);
   _level;
   console.warn('BlzGetAbilityExtendedTooltip was called but is not implemented :(');
   lua_pushstring(L, '');
@@ -14176,9 +14261,11 @@ function BlzGetAbilityExtendedTooltip(_C: Context, L: lua_State): number {
  */
 function BlzGetAbilityActivatedExtendedTooltip(_C: Context, L: lua_State): number {
   const _abilCode = luaL_checkinteger(L, 1);
+  void(_abilCode);
   _abilCode;
   _abilCode;
   const _level = luaL_checkinteger(L, 2);
+  void(_level);
   _level;
   console.warn('BlzGetAbilityActivatedExtendedTooltip was called but is not implemented :(');
   lua_pushstring(L, '');
@@ -14190,9 +14277,11 @@ function BlzGetAbilityActivatedExtendedTooltip(_C: Context, L: lua_State): numbe
  */
 function BlzGetAbilityResearchTooltip(_C: Context, L: lua_State): number {
   const _abilCode = luaL_checkinteger(L, 1);
+  void(_abilCode);
   _abilCode;
   _abilCode;
   const _level = luaL_checkinteger(L, 2);
+  void(_level);
   _level;
   console.warn('BlzGetAbilityResearchTooltip was called but is not implemented :(');
   lua_pushstring(L, '');
@@ -14204,9 +14293,11 @@ function BlzGetAbilityResearchTooltip(_C: Context, L: lua_State): number {
  */
 function BlzGetAbilityResearchExtendedTooltip(_C: Context, L: lua_State): number {
   const _abilCode = luaL_checkinteger(L, 1);
+  void(_abilCode);
   _abilCode;
   _abilCode;
   const _level = luaL_checkinteger(L, 2);
+  void(_level);
   _level;
   console.warn('BlzGetAbilityResearchExtendedTooltip was called but is not implemented :(');
   lua_pushstring(L, '');
@@ -14218,6 +14309,7 @@ function BlzGetAbilityResearchExtendedTooltip(_C: Context, L: lua_State): number
  */
 function BlzSetAbilityIcon(_C: Context, L: lua_State): number {
   const _abilCode = luaL_checkinteger(L, 1);
+  void(_abilCode);
   _abilCode;
   _abilCode;
   const _iconPath = luaL_checkstring(L, 2);
@@ -14231,6 +14323,7 @@ function BlzSetAbilityIcon(_C: Context, L: lua_State): number {
  */
 function BlzGetAbilityIcon(_C: Context, L: lua_State): number {
   const _abilCode = luaL_checkinteger(L, 1);
+  void(_abilCode);
   _abilCode;
   _abilCode;
   console.warn('BlzGetAbilityIcon was called but is not implemented :(');
@@ -14243,6 +14336,7 @@ function BlzGetAbilityIcon(_C: Context, L: lua_State): number {
  */
 function BlzSetAbilityActivatedIcon(_C: Context, L: lua_State): number {
   const _abilCode = luaL_checkinteger(L, 1);
+  void(_abilCode);
   _abilCode;
   _abilCode;
   const _iconPath = luaL_checkstring(L, 2);
@@ -14256,6 +14350,7 @@ function BlzSetAbilityActivatedIcon(_C: Context, L: lua_State): number {
  */
 function BlzGetAbilityActivatedIcon(_C: Context, L: lua_State): number {
   const _abilCode = luaL_checkinteger(L, 1);
+  void(_abilCode);
   _abilCode;
   _abilCode;
   console.warn('BlzGetAbilityActivatedIcon was called but is not implemented :(');
@@ -14268,6 +14363,7 @@ function BlzGetAbilityActivatedIcon(_C: Context, L: lua_State): number {
  */
 function BlzGetAbilityPosX(_C: Context, L: lua_State): number {
   const _abilCode = luaL_checkinteger(L, 1);
+  void(_abilCode);
   _abilCode;
   _abilCode;
   console.warn('BlzGetAbilityPosX was called but is not implemented :(');
@@ -14280,6 +14376,7 @@ function BlzGetAbilityPosX(_C: Context, L: lua_State): number {
  */
 function BlzGetAbilityPosY(_C: Context, L: lua_State): number {
   const _abilCode = luaL_checkinteger(L, 1);
+  void(_abilCode);
   _abilCode;
   _abilCode;
   console.warn('BlzGetAbilityPosY was called but is not implemented :(');
@@ -14292,9 +14389,11 @@ function BlzGetAbilityPosY(_C: Context, L: lua_State): number {
  */
 function BlzSetAbilityPosX(_C: Context, L: lua_State): number {
   const _abilCode = luaL_checkinteger(L, 1);
+  void(_abilCode);
   _abilCode;
   _abilCode;
   const _x = luaL_checkinteger(L, 2);
+  void(_x);
   _x;
   console.warn('BlzSetAbilityPosX was called but is not implemented :(');
   return 0;
@@ -14305,6 +14404,7 @@ function BlzSetAbilityPosX(_C: Context, L: lua_State): number {
  */
 function BlzSetAbilityPosY(_C: Context, L: lua_State): number {
   const _abilCode = luaL_checkinteger(L, 1);
+  void(_abilCode);
   _abilCode;
   _abilCode;
   const _y = luaL_checkinteger(L, 2);
@@ -14318,6 +14418,7 @@ function BlzSetAbilityPosY(_C: Context, L: lua_State): number {
  */
 function BlzGetAbilityActivatedPosX(_C: Context, L: lua_State): number {
   const _abilCode = luaL_checkinteger(L, 1);
+  void(_abilCode);
   _abilCode;
   _abilCode;
   console.warn('BlzGetAbilityActivatedPosX was called but is not implemented :(');
@@ -14330,6 +14431,7 @@ function BlzGetAbilityActivatedPosX(_C: Context, L: lua_State): number {
  */
 function BlzGetAbilityActivatedPosY(_C: Context, L: lua_State): number {
   const _abilCode = luaL_checkinteger(L, 1);
+  void(_abilCode);
   _abilCode;
   _abilCode;
   console.warn('BlzGetAbilityActivatedPosY was called but is not implemented :(');
@@ -14342,9 +14444,11 @@ function BlzGetAbilityActivatedPosY(_C: Context, L: lua_State): number {
  */
 function BlzSetAbilityActivatedPosX(_C: Context, L: lua_State): number {
   const _abilCode = luaL_checkinteger(L, 1);
+  void(_abilCode);
   _abilCode;
   _abilCode;
   const _x = luaL_checkinteger(L, 2);
+  void(_x);
   _x;
   console.warn('BlzSetAbilityActivatedPosX was called but is not implemented :(');
   return 0;
@@ -14355,6 +14459,7 @@ function BlzSetAbilityActivatedPosX(_C: Context, L: lua_State): number {
  */
 function BlzSetAbilityActivatedPosY(_C: Context, L: lua_State): number {
   const _abilCode = luaL_checkinteger(L, 1);
+  void(_abilCode);
   _abilCode;
   _abilCode;
   const _y = luaL_checkinteger(L, 2);
@@ -14764,10 +14869,13 @@ function BlzSetSpecialEffectPosition(_C: Context, L: lua_State): number {
   const _whichEffect = lua_touserdata(L, 1);
   _whichEffect;
   const _x = luaL_checknumber(L, 2);
+  void(_x);
   _x;
   const _y = luaL_checknumber(L, 3);
+  void(_y);
   _y;
   const _z = luaL_checknumber(L, 4);
+  void(_z);
   _z;
   console.warn('BlzSetSpecialEffectPosition was called but is not implemented :(');
   return 0;
@@ -14868,6 +14976,7 @@ function BlzSetSpecialEffectX(_C: Context, L: lua_State): number {
   const _whichEffect = lua_touserdata(L, 1);
   _whichEffect;
   const _x = luaL_checknumber(L, 2);
+  void(_x);
   _x;
   console.warn('BlzSetSpecialEffectX was called but is not implemented :(');
   return 0;
@@ -14978,6 +15087,7 @@ function BlzUnitHideAbility(_C: Context, L: lua_State): number {
   _whichUnit;
   _whichUnit;
   const _abilId = luaL_checkinteger(L, 2);
+  void(_abilId);
   _abilId;
   const _flag = lua_toboolean(L, 3);
   _flag;
@@ -14994,6 +15104,7 @@ function BlzUnitDisableAbility(_C: Context, L: lua_State): number {
   _whichUnit;
   _whichUnit;
   const _abilId = luaL_checkinteger(L, 2);
+  void(_abilId);
   _abilId;
   const _flag = lua_toboolean(L, 3);
   _flag;
@@ -15071,8 +15182,10 @@ function BlzGetUnitCollisionSize(_C: Context, L: lua_State): number {
  */
 function BlzGetAbilityManaCost(_C: Context, L: lua_State): number {
   const _abilId = luaL_checkinteger(L, 1);
+  void(_abilId);
   _abilId;
   const _level = luaL_checkinteger(L, 2);
+  void(_level);
   _level;
   console.warn('BlzGetAbilityManaCost was called but is not implemented :(');
   lua_pushinteger(L, 0);
@@ -15084,8 +15197,10 @@ function BlzGetAbilityManaCost(_C: Context, L: lua_State): number {
  */
 function BlzGetAbilityCooldown(_C: Context, L: lua_State): number {
   const _abilId = luaL_checkinteger(L, 1);
+  void(_abilId);
   _abilId;
   const _level = luaL_checkinteger(L, 2);
+  void(_level);
   _level;
   console.warn('BlzGetAbilityCooldown was called but is not implemented :(');
   lua_pushnumber(L, 0);
@@ -15101,8 +15216,10 @@ function BlzSetUnitAbilityCooldown(_C: Context, L: lua_State): number {
   _whichUnit;
   _whichUnit;
   const _abilId = luaL_checkinteger(L, 2);
+  void(_abilId);
   _abilId;
   const _level = luaL_checkinteger(L, 3);
+  void(_level);
   _level;
   const _cooldown = luaL_checknumber(L, 4);
   _cooldown;
@@ -15119,8 +15236,10 @@ function BlzGetUnitAbilityCooldown(_C: Context, L: lua_State): number {
   _whichUnit;
   _whichUnit;
   const _abilId = luaL_checkinteger(L, 2);
+  void(_abilId);
   _abilId;
   const _level = luaL_checkinteger(L, 3);
+  void(_level);
   _level;
   console.warn('BlzGetUnitAbilityCooldown was called but is not implemented :(');
   lua_pushnumber(L, 0);
@@ -15136,6 +15255,7 @@ function BlzGetUnitAbilityCooldownRemaining(_C: Context, L: lua_State): number {
   _whichUnit;
   _whichUnit;
   const _abilId = luaL_checkinteger(L, 2);
+  void(_abilId);
   _abilId;
   console.warn('BlzGetUnitAbilityCooldownRemaining was called but is not implemented :(');
   lua_pushnumber(L, 0);
@@ -15165,8 +15285,10 @@ function BlzGetUnitAbilityManaCost(_C: Context, L: lua_State): number {
   _whichUnit;
   _whichUnit;
   const _abilId = luaL_checkinteger(L, 2);
+  void(_abilId);
   _abilId;
   const _level = luaL_checkinteger(L, 3);
+  void(_level);
   _level;
   console.warn('BlzGetUnitAbilityManaCost was called but is not implemented :(');
   lua_pushinteger(L, 0);
@@ -15182,8 +15304,10 @@ function BlzSetUnitAbilityManaCost(_C: Context, L: lua_State): number {
   _whichUnit;
   _whichUnit;
   const _abilId = luaL_checkinteger(L, 2);
+  void(_abilId);
   _abilId;
   const _level = luaL_checkinteger(L, 3);
+  void(_level);
   _level;
   const _manaCost = luaL_checkinteger(L, 4);
   _manaCost;
