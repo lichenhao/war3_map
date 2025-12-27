@@ -1029,6 +1029,7 @@ function DefineStartLocation(_C: Context, L: lua_State): number {
 function DefineStartLocationLoc(_C: Context, L: lua_State): number {
   const _whichStartLoc = luaL_checkinteger(L, 1);
   const _whichLocation = lua_touserdata(L, 2);
+  void(_whichLocation);
   // Intentionally unused parameters
   void _whichStartLoc;
   void _whichLocation;
@@ -1300,6 +1301,8 @@ function GetStartLocationLoc(_C: Context, L: lua_State): number {
  */
 function SetPlayerTeam(_C: Context, L: lua_State): number {
   const _whichPlayer = lua_touserdata(L, 1);
+  void(_whichPlayer);
+  _whichPlayer;
   _whichPlayer;
   const _whichTeam = luaL_checkinteger(L, 2);
   console.warn('SetPlayerTeam was called but is not implemented :(');
@@ -1323,6 +1326,8 @@ function SetPlayerStartLocation(_C: Context, L: lua_State): number {
  */
 function ForcePlayerStartLocation(_C: Context, L: lua_State): number {
   const _whichPlayer = lua_touserdata(L, 1);
+  void(_whichPlayer);
+  _whichPlayer;
   _whichPlayer;
   const _startLocIndex = luaL_checkinteger(L, 2);
   console.warn('ForcePlayerStartLocation was called but is not implemented :(');
@@ -1370,6 +1375,8 @@ function SetPlayerTaxRate(_C: Context, L: lua_State): number {
  */
 function SetPlayerRacePreference(_C: Context, L: lua_State): number {
   const _whichPlayer = lua_touserdata(L, 1);
+  void(_whichPlayer);
+  _whichPlayer;
   _whichPlayer;
   const _whichRacePreference = lua_touserdata(L, 2);
   console.warn('SetPlayerRacePreference was called but is not implemented :(');
@@ -1417,6 +1424,8 @@ function SetPlayerName(_C: Context, L: lua_State): number {
  */
 function SetPlayerOnScoreScreen(_C: Context, L: lua_State): number {
   const _whichPlayer = lua_touserdata(L, 1);
+  void(_whichPlayer);
+  _whichPlayer;
   _whichPlayer;
   const _flag = lua_toboolean(L, 2);
   _flag;
@@ -1429,6 +1438,8 @@ function SetPlayerOnScoreScreen(_C: Context, L: lua_State): number {
  */
 function GetPlayerTeam(_C: Context, L: lua_State): number {
   const _whichPlayer = lua_touserdata(L, 1);
+  void(_whichPlayer);
+  _whichPlayer;
   _whichPlayer;
   console.warn('GetPlayerTeam was called but is not implemented :(');
   lua_pushinteger(L, 0);
@@ -1462,6 +1473,8 @@ function GetPlayerColor(_C: Context, L: lua_State): number {
  */
 function GetPlayerSelectable(_C: Context, L: lua_State): number {
   const _whichPlayer = lua_touserdata(L, 1);
+  void(_whichPlayer);
+  _whichPlayer;
   _whichPlayer;
   console.warn('GetPlayerSelectable was called but is not implemented :(');
   lua_pushboolean(L, false);
@@ -1484,6 +1497,8 @@ function GetPlayerController(_C: Context, L: lua_State): number {
  */
 function GetPlayerSlotState(_C: Context, L: lua_State): number {
   const _whichPlayer = lua_touserdata(L, 1);
+  void(_whichPlayer);
+  _whichPlayer;
   _whichPlayer;
   console.warn('GetPlayerSlotState was called but is not implemented :(');
   lua_pushlightuserdata(L, { name: 'FAKE' });
@@ -1507,6 +1522,8 @@ function GetPlayerTaxRate(_C: Context, L: lua_State): number {
  */
 function IsPlayerRacePrefSet(_C: Context, L: lua_State): number {
   const _whichPlayer = lua_touserdata(L, 1);
+  void(_whichPlayer);
+  _whichPlayer;
   _whichPlayer;
   const _pref = lua_touserdata(L, 2);
   console.warn('IsPlayerRacePrefSet was called but is not implemented :(');
@@ -1697,6 +1714,8 @@ function GroupClear(_C: Context, L: lua_State): number {
  */
 function GroupEnumUnitsOfType(_C: Context, L: lua_State): number {
   const _whichGroup = lua_touserdata(L, 1);
+  void(_whichGroup);
+  _whichGroup;
   const _unitname = luaL_checkstring(L, 2);
   const _filter = lua_touserdata(L, 3);
   console.warn('GroupEnumUnitsOfType was called but is not implemented :(');
@@ -1708,6 +1727,8 @@ function GroupEnumUnitsOfType(_C: Context, L: lua_State): number {
  */
 function GroupEnumUnitsOfPlayer(_C: Context, L: lua_State): number {
   const _whichGroup = lua_touserdata(L, 1);
+  void(_whichGroup);
+  _whichGroup;
   const _whichPlayer = lua_touserdata(L, 2);
   _whichPlayer;
   const _filter = lua_touserdata(L, 3);
@@ -1720,6 +1741,8 @@ function GroupEnumUnitsOfPlayer(_C: Context, L: lua_State): number {
  */
 function GroupEnumUnitsOfTypeCounted(_C: Context, L: lua_State): number {
   const _whichGroup = lua_touserdata(L, 1);
+  void(_whichGroup);
+  _whichGroup;
   const _unitname = luaL_checkstring(L, 2);
   const _filter = lua_touserdata(L, 3);
   const _countLimit = luaL_checkinteger(L, 4);
@@ -1732,7 +1755,10 @@ function GroupEnumUnitsOfTypeCounted(_C: Context, L: lua_State): number {
  */
 function GroupEnumUnitsInRect(_C: Context, L: lua_State): number {
   const _whichGroup = lua_touserdata(L, 1);
+  void(_whichGroup);
+  _whichGroup;
   const _r = lua_touserdata(L, 2);
+  void(_r);
   const _filter = lua_touserdata(L, 3);
   console.warn('GroupEnumUnitsInRect was called but is not implemented :(');
   return 0;
@@ -1743,7 +1769,10 @@ function GroupEnumUnitsInRect(_C: Context, L: lua_State): number {
  */
 function GroupEnumUnitsInRectCounted(_C: Context, L: lua_State): number {
   const _whichGroup = lua_touserdata(L, 1);
+  void(_whichGroup);
+  _whichGroup;
   const _r = lua_touserdata(L, 2);
+  void(_r);
   const _filter = lua_touserdata(L, 3);
   const _countLimit = luaL_checkinteger(L, 4);
   console.warn('GroupEnumUnitsInRectCounted was called but is not implemented :(');
@@ -1755,6 +1784,8 @@ function GroupEnumUnitsInRectCounted(_C: Context, L: lua_State): number {
  */
 function GroupEnumUnitsInRange(_C: Context, L: lua_State): number {
   const _whichGroup = lua_touserdata(L, 1);
+  void(_whichGroup);
+  _whichGroup;
   const _x = luaL_checknumber(L, 2);
   _x;
   const _y = luaL_checknumber(L, 3);
@@ -1770,7 +1801,10 @@ function GroupEnumUnitsInRange(_C: Context, L: lua_State): number {
  */
 function GroupEnumUnitsInRangeOfLoc(_C: Context, L: lua_State): number {
   const _whichGroup = lua_touserdata(L, 1);
+  void(_whichGroup);
+  _whichGroup;
   const _whichLocation = lua_touserdata(L, 2);
+  void(_whichLocation);
   const _radius = luaL_checknumber(L, 3);
   const _filter = lua_touserdata(L, 4);
   console.warn('GroupEnumUnitsInRangeOfLoc was called but is not implemented :(');
@@ -1782,6 +1816,8 @@ function GroupEnumUnitsInRangeOfLoc(_C: Context, L: lua_State): number {
  */
 function GroupEnumUnitsInRangeCounted(_C: Context, L: lua_State): number {
   const _whichGroup = lua_touserdata(L, 1);
+  void(_whichGroup);
+  _whichGroup;
   const _x = luaL_checknumber(L, 2);
   _x;
   const _y = luaL_checknumber(L, 3);
@@ -1798,7 +1834,10 @@ function GroupEnumUnitsInRangeCounted(_C: Context, L: lua_State): number {
  */
 function GroupEnumUnitsInRangeOfLocCounted(_C: Context, L: lua_State): number {
   const _whichGroup = lua_touserdata(L, 1);
+  void(_whichGroup);
+  _whichGroup;
   const _whichLocation = lua_touserdata(L, 2);
+  void(_whichLocation);
   const _radius = luaL_checknumber(L, 3);
   const _filter = lua_touserdata(L, 4);
   const _countLimit = luaL_checkinteger(L, 5);
@@ -1811,6 +1850,8 @@ function GroupEnumUnitsInRangeOfLocCounted(_C: Context, L: lua_State): number {
  */
 function GroupEnumUnitsSelected(_C: Context, L: lua_State): number {
   const _whichGroup = lua_touserdata(L, 1);
+  void(_whichGroup);
+  _whichGroup;
   const _whichPlayer = lua_touserdata(L, 2);
   _whichPlayer;
   const _filter = lua_touserdata(L, 3);
@@ -1823,6 +1864,8 @@ function GroupEnumUnitsSelected(_C: Context, L: lua_State): number {
  */
 function GroupImmediateOrder(_C: Context, L: lua_State): number {
   const _whichGroup = lua_touserdata(L, 1);
+  void(_whichGroup);
+  _whichGroup;
   const _order = luaL_checkstring(L, 2);
   console.warn('GroupImmediateOrder was called but is not implemented :(');
   lua_pushboolean(L, false);
@@ -1834,6 +1877,8 @@ function GroupImmediateOrder(_C: Context, L: lua_State): number {
  */
 function GroupImmediateOrderById(_C: Context, L: lua_State): number {
   const _whichGroup = lua_touserdata(L, 1);
+  void(_whichGroup);
+  _whichGroup;
   const _order = luaL_checkinteger(L, 2);
   console.warn('GroupImmediateOrderById was called but is not implemented :(');
   lua_pushboolean(L, false);
@@ -1845,6 +1890,8 @@ function GroupImmediateOrderById(_C: Context, L: lua_State): number {
  */
 function GroupPointOrder(_C: Context, L: lua_State): number {
   const _whichGroup = lua_touserdata(L, 1);
+  void(_whichGroup);
+  _whichGroup;
   const _order = luaL_checkstring(L, 2);
   const _x = luaL_checknumber(L, 3);
   const _y = luaL_checknumber(L, 4);
@@ -1858,6 +1905,8 @@ function GroupPointOrder(_C: Context, L: lua_State): number {
  */
 function GroupPointOrderLoc(_C: Context, L: lua_State): number {
   const _whichGroup = lua_touserdata(L, 1);
+  void(_whichGroup);
+  _whichGroup;
   const _order = luaL_checkstring(L, 2);
   const _whichLocation = lua_touserdata(L, 3);
   console.warn('GroupPointOrderLoc was called but is not implemented :(');
@@ -1870,6 +1919,8 @@ function GroupPointOrderLoc(_C: Context, L: lua_State): number {
  */
 function GroupPointOrderById(_C: Context, L: lua_State): number {
   const _whichGroup = lua_touserdata(L, 1);
+  void(_whichGroup);
+  _whichGroup;
   const _order = luaL_checkinteger(L, 2);
   const _x = luaL_checknumber(L, 3);
   const _y = luaL_checknumber(L, 4);
@@ -1883,6 +1934,8 @@ function GroupPointOrderById(_C: Context, L: lua_State): number {
  */
 function GroupPointOrderByIdLoc(_C: Context, L: lua_State): number {
   const _whichGroup = lua_touserdata(L, 1);
+  void(_whichGroup);
+  _whichGroup;
   const _order = luaL_checkinteger(L, 2);
   const _whichLocation = lua_touserdata(L, 3);
   console.warn('GroupPointOrderByIdLoc was called but is not implemented :(');
@@ -1895,6 +1948,8 @@ function GroupPointOrderByIdLoc(_C: Context, L: lua_State): number {
  */
 function GroupTargetOrder(_C: Context, L: lua_State): number {
   const _whichGroup = lua_touserdata(L, 1);
+  void(_whichGroup);
+  _whichGroup;
   const _order = luaL_checkstring(L, 2);
   const _targetWidget = lua_touserdata(L, 3);
   console.warn('GroupTargetOrder was called but is not implemented :(');
@@ -1907,6 +1962,8 @@ function GroupTargetOrder(_C: Context, L: lua_State): number {
  */
 function GroupTargetOrderById(_C: Context, L: lua_State): number {
   const _whichGroup = lua_touserdata(L, 1);
+  void(_whichGroup);
+  _whichGroup;
   const _order = luaL_checkinteger(L, 2);
   const _targetWidget = lua_touserdata(L, 3);
   console.warn('GroupTargetOrderById was called but is not implemented :(');
@@ -1939,6 +1996,8 @@ function ForGroup(_C: Context, L: lua_State): number {
  */
 function FirstOfGroup(_C: Context, L: lua_State): number {
   const _whichGroup = lua_touserdata(L, 1);
+  void(_whichGroup);
+  _whichGroup;
   console.warn('FirstOfGroup was called but is not implemented :(');
   lua_pushlightuserdata(L, { name: 'FAKE' });
   return 1;
@@ -2004,6 +2063,8 @@ function ForceClear(_C: Context, L: lua_State): number {
  */
 function ForceEnumPlayers(_C: Context, L: lua_State): number {
   const _whichForce = lua_touserdata(L, 1);
+  void(_whichForce);
+  _whichForce;
   const _filter = lua_touserdata(L, 2);
   console.warn('ForceEnumPlayers was called but is not implemented :(');
   return 0;
@@ -2014,6 +2075,8 @@ function ForceEnumPlayers(_C: Context, L: lua_State): number {
  */
 function ForceEnumPlayersCounted(_C: Context, L: lua_State): number {
   const _whichForce = lua_touserdata(L, 1);
+  void(_whichForce);
+  _whichForce;
   const _filter = lua_touserdata(L, 2);
   const _countLimit = luaL_checkinteger(L, 3);
   console.warn('ForceEnumPlayersCounted was called but is not implemented :(');
@@ -2025,6 +2088,8 @@ function ForceEnumPlayersCounted(_C: Context, L: lua_State): number {
  */
 function ForceEnumAllies(_C: Context, L: lua_State): number {
   const _whichForce = lua_touserdata(L, 1);
+  void(_whichForce);
+  _whichForce;
   const _whichPlayer = lua_touserdata(L, 2);
   _whichPlayer;
   const _filter = lua_touserdata(L, 3);
@@ -2037,6 +2102,8 @@ function ForceEnumAllies(_C: Context, L: lua_State): number {
  */
 function ForceEnumEnemies(_C: Context, L: lua_State): number {
   const _whichForce = lua_touserdata(L, 1);
+  void(_whichForce);
+  _whichForce;
   const _whichPlayer = lua_touserdata(L, 2);
   _whichPlayer;
   const _filter = lua_touserdata(L, 3);
@@ -2227,6 +2294,7 @@ function RemoveRegion(_C: Context, L: lua_State): number {
 function RegionAddRect(_C: Context, L: lua_State): number {
   const _whichRegion = lua_touserdata(L, 1);
   const _r = lua_touserdata(L, 2);
+  void(_r);
   console.warn('RegionAddRect was called but is not implemented :(');
   return 0;
 }
@@ -2237,6 +2305,7 @@ function RegionAddRect(_C: Context, L: lua_State): number {
 function RegionClearRect(_C: Context, L: lua_State): number {
   const _whichRegion = lua_touserdata(L, 1);
   const _r = lua_touserdata(L, 2);
+  void(_r);
   console.warn('RegionClearRect was called but is not implemented :(');
   return 0;
 }
@@ -2260,6 +2329,7 @@ function RegionAddCell(_C: Context, L: lua_State): number {
 function RegionAddCellAtLoc(_C: Context, L: lua_State): number {
   const _whichRegion = lua_touserdata(L, 1);
   const _whichLocation = lua_touserdata(L, 2);
+  void(_whichLocation);
   console.warn('RegionAddCellAtLoc was called but is not implemented :(');
   return 0;
 }
@@ -2283,6 +2353,7 @@ function RegionClearCell(_C: Context, L: lua_State): number {
 function RegionClearCellAtLoc(_C: Context, L: lua_State): number {
   const _whichRegion = lua_touserdata(L, 1);
   const _whichLocation = lua_touserdata(L, 2);
+  void(_whichLocation);
   console.warn('RegionClearCellAtLoc was called but is not implemented :(');
   return 0;
 }
@@ -2381,6 +2452,7 @@ function IsPointInRegion(_C: Context, L: lua_State): number {
 function IsLocationInRegion(_C: Context, L: lua_State): number {
   const _whichRegion = lua_touserdata(L, 1);
   const _whichLocation = lua_touserdata(L, 2);
+  void(_whichLocation);
   console.warn('IsLocationInRegion was called but is not implemented :(');
   lua_pushboolean(L, false);
   return 1;
@@ -2424,6 +2496,8 @@ function DestroyTrigger(_C: Context, L: lua_State): number {
  */
 function ResetTrigger(_C: Context, L: lua_State): number {
   const _whichTrigger = lua_touserdata(L, 1);
+  void(_whichTrigger);
+  _whichTrigger;
   console.warn('ResetTrigger was called but is not implemented :(');
   return 0;
 }
@@ -2433,6 +2507,8 @@ function ResetTrigger(_C: Context, L: lua_State): number {
  */
 function EnableTrigger(_C: Context, L: lua_State): number {
   const _whichTrigger = lua_touserdata(L, 1);
+  void(_whichTrigger);
+  _whichTrigger;
   console.warn('EnableTrigger was called but is not implemented :(');
   return 0;
 }
@@ -2442,6 +2518,8 @@ function EnableTrigger(_C: Context, L: lua_State): number {
  */
 function DisableTrigger(_C: Context, L: lua_State): number {
   const _whichTrigger = lua_touserdata(L, 1);
+  void(_whichTrigger);
+  _whichTrigger;
   console.warn('DisableTrigger was called but is not implemented :(');
   return 0;
 }
@@ -2451,6 +2529,8 @@ function DisableTrigger(_C: Context, L: lua_State): number {
  */
 function IsTriggerEnabled(_C: Context, L: lua_State): number {
   const _whichTrigger = lua_touserdata(L, 1);
+  void(_whichTrigger);
+  _whichTrigger;
   console.warn('IsTriggerEnabled was called but is not implemented :(');
   lua_pushboolean(L, false);
   return 1;
@@ -2461,6 +2541,8 @@ function IsTriggerEnabled(_C: Context, L: lua_State): number {
  */
 function TriggerWaitOnSleeps(_C: Context, L: lua_State): number {
   const _whichTrigger = lua_touserdata(L, 1);
+  void(_whichTrigger);
+  _whichTrigger;
   const _flag = lua_toboolean(L, 2);
   _flag;
   console.warn('TriggerWaitOnSleeps was called but is not implemented :(');
@@ -2472,6 +2554,8 @@ function TriggerWaitOnSleeps(_C: Context, L: lua_State): number {
  */
 function IsTriggerWaitOnSleeps(_C: Context, L: lua_State): number {
   const _whichTrigger = lua_touserdata(L, 1);
+  void(_whichTrigger);
+  _whichTrigger;
   console.warn('IsTriggerWaitOnSleeps was called but is not implemented :(');
   lua_pushboolean(L, false);
   return 1;
@@ -2584,6 +2668,8 @@ function GetTriggerEventId(_C: Context, L: lua_State): number {
  */
 function GetTriggerEvalCount(_C: Context, L: lua_State): number {
   const _whichTrigger = lua_touserdata(L, 1);
+  void(_whichTrigger);
+  _whichTrigger;
   console.warn('GetTriggerEvalCount was called but is not implemented :(');
   lua_pushinteger(L, 0);
   return 1;
@@ -2594,6 +2680,8 @@ function GetTriggerEvalCount(_C: Context, L: lua_State): number {
  */
 function GetTriggerExecCount(_C: Context, L: lua_State): number {
   const _whichTrigger = lua_touserdata(L, 1);
+  void(_whichTrigger);
+  _whichTrigger;
   console.warn('GetTriggerExecCount was called but is not implemented :(');
   lua_pushinteger(L, 0);
   return 1;
@@ -2692,6 +2780,8 @@ function DestroyBoolExpr(_C: Context, L: lua_State): number {
  */
 function TriggerRegisterVariableEvent(_C: Context, L: lua_State): number {
   const _whichTrigger = lua_touserdata(L, 1);
+  void(_whichTrigger);
+  _whichTrigger;
   const _varName = luaL_checkstring(L, 2);
   const _opcode = lua_touserdata(L, 3);
   const _limitval = luaL_checknumber(L, 4);
@@ -2705,6 +2795,8 @@ function TriggerRegisterVariableEvent(_C: Context, L: lua_State): number {
  */
 function TriggerRegisterTimerEvent(_C: Context, L: lua_State): number {
   const _whichTrigger = lua_touserdata(L, 1);
+  void(_whichTrigger);
+  _whichTrigger;
   const _timeout = luaL_checknumber(L, 2);
   const _periodic = lua_toboolean(L, 3);
   console.warn('TriggerRegisterTimerEvent was called but is not implemented :(');
@@ -2717,6 +2809,8 @@ function TriggerRegisterTimerEvent(_C: Context, L: lua_State): number {
  */
 function TriggerRegisterTimerExpireEvent(_C: Context, L: lua_State): number {
   const _whichTrigger = lua_touserdata(L, 1);
+  void(_whichTrigger);
+  _whichTrigger;
   const _t = lua_touserdata(L, 2);
   _t;
   console.warn('TriggerRegisterTimerExpireEvent was called but is not implemented :(');
@@ -2729,6 +2823,8 @@ function TriggerRegisterTimerExpireEvent(_C: Context, L: lua_State): number {
  */
 function TriggerRegisterGameStateEvent(_C: Context, L: lua_State): number {
   const _whichTrigger = lua_touserdata(L, 1);
+  void(_whichTrigger);
+  _whichTrigger;
   const _whichState = lua_touserdata(L, 2);
   const _opcode = lua_touserdata(L, 3);
   const _limitval = luaL_checknumber(L, 4);
@@ -2742,6 +2838,8 @@ function TriggerRegisterGameStateEvent(_C: Context, L: lua_State): number {
  */
 function TriggerRegisterDialogEvent(_C: Context, L: lua_State): number {
   const _whichTrigger = lua_touserdata(L, 1);
+  void(_whichTrigger);
+  _whichTrigger;
   const _whichDialog = lua_touserdata(L, 2);
   console.warn('TriggerRegisterDialogEvent was called but is not implemented :(');
   lua_pushlightuserdata(L, { name: 'FAKE' });
@@ -2753,6 +2851,8 @@ function TriggerRegisterDialogEvent(_C: Context, L: lua_State): number {
  */
 function TriggerRegisterDialogButtonEvent(_C: Context, L: lua_State): number {
   const _whichTrigger = lua_touserdata(L, 1);
+  void(_whichTrigger);
+  _whichTrigger;
   const _whichButton = lua_touserdata(L, 2);
   console.warn('TriggerRegisterDialogButtonEvent was called but is not implemented :(');
   lua_pushlightuserdata(L, { name: 'FAKE' });
@@ -2774,6 +2874,8 @@ function GetEventGameState(_C: Context, L: lua_State): number {
  */
 function TriggerRegisterGameEvent(_C: Context, L: lua_State): number {
   const _whichTrigger = lua_touserdata(L, 1);
+  void(_whichTrigger);
+  _whichTrigger;
   const _whichGameEvent = lua_touserdata(L, 2);
   console.warn('TriggerRegisterGameEvent was called but is not implemented :(');
   lua_pushlightuserdata(L, { name: 'FAKE' });
@@ -2795,6 +2897,8 @@ function GetWinningPlayer(_C: Context, L: lua_State): number {
  */
 function TriggerRegisterEnterRegion(_C: Context, L: lua_State): number {
   const _whichTrigger = lua_touserdata(L, 1);
+  void(_whichTrigger);
+  _whichTrigger;
   const _whichRegion = lua_touserdata(L, 2);
   const _filter = lua_touserdata(L, 3);
   console.warn('TriggerRegisterEnterRegion was called but is not implemented :(');
@@ -2827,6 +2931,8 @@ function GetEnteringUnit(_C: Context, L: lua_State): number {
  */
 function TriggerRegisterLeaveRegion(_C: Context, L: lua_State): number {
   const _whichTrigger = lua_touserdata(L, 1);
+  void(_whichTrigger);
+  _whichTrigger;
   const _whichRegion = lua_touserdata(L, 2);
   const _filter = lua_touserdata(L, 3);
   console.warn('TriggerRegisterLeaveRegion was called but is not implemented :(');
@@ -2849,6 +2955,8 @@ function GetLeavingUnit(_C: Context, L: lua_State): number {
  */
 function TriggerRegisterTrackableHitEvent(_C: Context, L: lua_State): number {
   const _whichTrigger = lua_touserdata(L, 1);
+  void(_whichTrigger);
+  _whichTrigger;
   const _t = lua_touserdata(L, 2);
   _t;
   console.warn('TriggerRegisterTrackableHitEvent was called but is not implemented :(');
@@ -2861,6 +2969,8 @@ function TriggerRegisterTrackableHitEvent(_C: Context, L: lua_State): number {
  */
 function TriggerRegisterTrackableTrackEvent(_C: Context, L: lua_State): number {
   const _whichTrigger = lua_touserdata(L, 1);
+  void(_whichTrigger);
+  _whichTrigger;
   const _t = lua_touserdata(L, 2);
   _t;
   console.warn('TriggerRegisterTrackableTrackEvent was called but is not implemented :(');
@@ -2933,6 +3043,8 @@ function GetTournamentFinishNowPlayer(_C: Context, L: lua_State): number {
  */
 function GetTournamentScore(_C: Context, L: lua_State): number {
   const _whichPlayer = lua_touserdata(L, 1);
+  void(_whichPlayer);
+  _whichPlayer;
   _whichPlayer;
   console.warn('GetTournamentScore was called but is not implemented :(');
   lua_pushinteger(L, 0);
@@ -2954,6 +3066,8 @@ function GetSaveBasicFilename(_C: Context, L: lua_State): number {
  */
 function TriggerRegisterPlayerEvent(_C: Context, L: lua_State): number {
   const _whichTrigger = lua_touserdata(L, 1);
+  void(_whichTrigger);
+  _whichTrigger;
   const _whichPlayer = lua_touserdata(L, 2);
   _whichPlayer;
   const _whichPlayerEvent = lua_touserdata(L, 3);
@@ -2977,6 +3091,8 @@ function GetTriggerPlayer(_C: Context, L: lua_State): number {
  */
 function TriggerRegisterPlayerUnitEvent(_C: Context, L: lua_State): number {
   const _whichTrigger = lua_touserdata(L, 1);
+  void(_whichTrigger);
+  _whichTrigger;
   const _whichPlayer = lua_touserdata(L, 2);
   _whichPlayer;
   const _whichPlayerUnitEvent = lua_touserdata(L, 3);
@@ -3481,6 +3597,8 @@ function GetSpellTargetUnit(_C: Context, L: lua_State): number {
  */
 function TriggerRegisterPlayerAllianceChange(_C: Context, L: lua_State): number {
   const _whichTrigger = lua_touserdata(L, 1);
+  void(_whichTrigger);
+  _whichTrigger;
   const _whichPlayer = lua_touserdata(L, 2);
   _whichPlayer;
   const _whichAlliance = lua_touserdata(L, 3);
@@ -3494,6 +3612,8 @@ function TriggerRegisterPlayerAllianceChange(_C: Context, L: lua_State): number 
  */
 function TriggerRegisterPlayerStateEvent(_C: Context, L: lua_State): number {
   const _whichTrigger = lua_touserdata(L, 1);
+  void(_whichTrigger);
+  _whichTrigger;
   const _whichPlayer = lua_touserdata(L, 2);
   _whichPlayer;
   const _whichState = lua_touserdata(L, 3);
@@ -3519,6 +3639,8 @@ function GetEventPlayerState(_C: Context, L: lua_State): number {
  */
 function TriggerRegisterPlayerChatEvent(_C: Context, L: lua_State): number {
   const _whichTrigger = lua_touserdata(L, 1);
+  void(_whichTrigger);
+  _whichTrigger;
   const _whichPlayer = lua_touserdata(L, 2);
   _whichPlayer;
   const _chatMessageToDetect = luaL_checkstring(L, 3);
@@ -3553,6 +3675,8 @@ function GetEventPlayerChatStringMatched(_C: Context, L: lua_State): number {
  */
 function TriggerRegisterDeathEvent(_C: Context, L: lua_State): number {
   const _whichTrigger = lua_touserdata(L, 1);
+  void(_whichTrigger);
+  _whichTrigger;
   const _whichWidget = lua_touserdata(L, 2);
   console.warn('TriggerRegisterDeathEvent was called but is not implemented :(');
   lua_pushlightuserdata(L, { name: 'FAKE' });
@@ -3579,6 +3703,8 @@ function GetTriggerUnit(_C: Context, L: lua_State): number {
  */
 function TriggerRegisterUnitStateEvent(_C: Context, L: lua_State): number {
   const _whichTrigger = lua_touserdata(L, 1);
+  void(_whichTrigger);
+  _whichTrigger;
   const _whichUnit = lua_touserdata(L, 2);
   const _whichState = lua_touserdata(L, 3);
   const _opcode = lua_touserdata(L, 4);
@@ -3603,6 +3729,8 @@ function GetEventUnitState(_C: Context, L: lua_State): number {
  */
 function TriggerRegisterUnitEvent(_C: Context, L: lua_State): number {
   const _whichTrigger = lua_touserdata(L, 1);
+  void(_whichTrigger);
+  _whichTrigger;
   const _whichUnit = lua_touserdata(L, 2);
   const _whichEvent = lua_touserdata(L, 3);
   console.warn('TriggerRegisterUnitEvent was called but is not implemented :(');
@@ -3645,6 +3773,8 @@ function GetEventDetectingPlayer(_C: Context, L: lua_State): number {
  */
 function TriggerRegisterFilterUnitEvent(_C: Context, L: lua_State): number {
   const _whichTrigger = lua_touserdata(L, 1);
+  void(_whichTrigger);
+  _whichTrigger;
   const _whichUnit = lua_touserdata(L, 2);
   const _whichEvent = lua_touserdata(L, 3);
   const _filter = lua_touserdata(L, 4);
@@ -3668,6 +3798,8 @@ function GetEventTargetUnit(_C: Context, L: lua_State): number {
  */
 function TriggerRegisterUnitInRange(_C: Context, L: lua_State): number {
   const _whichTrigger = lua_touserdata(L, 1);
+  void(_whichTrigger);
+  _whichTrigger;
   const _whichUnit = lua_touserdata(L, 2);
   const _range = luaL_checknumber(L, 3);
   const _filter = lua_touserdata(L, 4);
@@ -3681,6 +3813,8 @@ function TriggerRegisterUnitInRange(_C: Context, L: lua_State): number {
  */
 function TriggerAddCondition(_C: Context, L: lua_State): number {
   const _whichTrigger = lua_touserdata(L, 1);
+  void(_whichTrigger);
+  _whichTrigger;
   const _condition = lua_touserdata(L, 2);
   console.warn('TriggerAddCondition was called but is not implemented :(');
   lua_pushlightuserdata(L, { name: 'FAKE' });
@@ -3692,6 +3826,8 @@ function TriggerAddCondition(_C: Context, L: lua_State): number {
  */
 function TriggerRemoveCondition(_C: Context, L: lua_State): number {
   const _whichTrigger = lua_touserdata(L, 1);
+  void(_whichTrigger);
+  _whichTrigger;
   const _whichCondition = lua_touserdata(L, 2);
   console.warn('TriggerRemoveCondition was called but is not implemented :(');
   return 0;
@@ -3702,6 +3838,8 @@ function TriggerRemoveCondition(_C: Context, L: lua_State): number {
  */
 function TriggerClearConditions(_C: Context, L: lua_State): number {
   const _whichTrigger = lua_touserdata(L, 1);
+  void(_whichTrigger);
+  _whichTrigger;
   console.warn('TriggerClearConditions was called but is not implemented :(');
   return 0;
 }
@@ -3711,6 +3849,8 @@ function TriggerClearConditions(_C: Context, L: lua_State): number {
  */
 function TriggerAddAction(_C: Context, L: lua_State): number {
   const _whichTrigger = lua_touserdata(L, 1);
+  void(_whichTrigger);
+  _whichTrigger;
   const _actionFunc = luaL_ref(L, LUA_REGISTRYINDEX);
   console.warn('TriggerAddAction was called but is not implemented :(');
   lua_pushlightuserdata(L, { name: 'FAKE' });
@@ -3722,6 +3862,8 @@ function TriggerAddAction(_C: Context, L: lua_State): number {
  */
 function TriggerRemoveAction(_C: Context, L: lua_State): number {
   const _whichTrigger = lua_touserdata(L, 1);
+  void(_whichTrigger);
+  _whichTrigger;
   const _whichAction = lua_touserdata(L, 2);
   console.warn('TriggerRemoveAction was called but is not implemented :(');
   return 0;
@@ -3732,6 +3874,8 @@ function TriggerRemoveAction(_C: Context, L: lua_State): number {
  */
 function TriggerClearActions(_C: Context, L: lua_State): number {
   const _whichTrigger = lua_touserdata(L, 1);
+  void(_whichTrigger);
+  _whichTrigger;
   console.warn('TriggerClearActions was called but is not implemented :(');
   return 0;
 }
@@ -3764,6 +3908,8 @@ function TriggerWaitForSound(_C: Context, L: lua_State): number {
  */
 function TriggerEvaluate(_C: Context, L: lua_State): number {
   const _whichTrigger = lua_touserdata(L, 1);
+  void(_whichTrigger);
+  _whichTrigger;
   console.warn('TriggerEvaluate was called but is not implemented :(');
   lua_pushboolean(L, false);
   return 1;
@@ -3774,6 +3920,8 @@ function TriggerEvaluate(_C: Context, L: lua_State): number {
  */
 function TriggerExecute(_C: Context, L: lua_State): number {
   const _whichTrigger = lua_touserdata(L, 1);
+  void(_whichTrigger);
+  _whichTrigger;
   console.warn('TriggerExecute was called but is not implemented :(');
   return 0;
 }
@@ -3783,6 +3931,8 @@ function TriggerExecute(_C: Context, L: lua_State): number {
  */
 function TriggerExecuteWait(_C: Context, L: lua_State): number {
   const _whichTrigger = lua_touserdata(L, 1);
+  void(_whichTrigger);
+  _whichTrigger;
   console.warn('TriggerExecuteWait was called but is not implemented :(');
   return 0;
 }
@@ -3869,6 +4019,7 @@ function CreateDestructable(_C: Context, L: lua_State): number {
   const _y = luaL_checknumber(L, 3);
   _y;
   const _face = luaL_checknumber(L, 4);
+  void(_face);
   const _scale = luaL_checknumber(L, 5);
   const _variation = luaL_checkinteger(L, 6);
   console.warn('CreateDestructable was called but is not implemented :(');
@@ -3905,6 +4056,7 @@ function CreateDeadDestructable(_C: Context, L: lua_State): number {
   const _y = luaL_checknumber(L, 3);
   _y;
   const _face = luaL_checknumber(L, 4);
+  void(_face);
   const _scale = luaL_checknumber(L, 5);
   const _variation = luaL_checkinteger(L, 6);
   console.warn('CreateDeadDestructable was called but is not implemented :(');
@@ -3975,6 +4127,7 @@ function IsDestructableInvulnerable(_C: Context, L: lua_State): number {
  */
 function EnumDestructablesInRect(_C: Context, L: lua_State): number {
   const _r = lua_touserdata(L, 1);
+  void(_r);
   const _filter = lua_touserdata(L, 2);
   const _actionFunc = luaL_ref(L, LUA_REGISTRYINDEX);
   console.warn('EnumDestructablesInRect was called but is not implemented :(');
@@ -4163,6 +4316,8 @@ function CreateItem(_C: Context, L: lua_State): number {
  */
 function RemoveItem(_C: Context, L: lua_State): number {
   const _whichItem = lua_touserdata(L, 1);
+  void(_whichItem);
+  _whichItem;
   _whichItem;
   console.warn('RemoveItem was called but is not implemented :(');
   return 0;
@@ -4173,6 +4328,8 @@ function RemoveItem(_C: Context, L: lua_State): number {
  */
 function GetItemPlayer(_C: Context, L: lua_State): number {
   const _whichItem = lua_touserdata(L, 1);
+  void(_whichItem);
+  _whichItem;
   _whichItem;
   console.warn('GetItemPlayer was called but is not implemented :(');
   lua_pushlightuserdata(L, { name: 'FAKE' });
@@ -4227,6 +4384,8 @@ function SetItemPosition(_C: Context, L: lua_State): number {
  */
 function SetItemDropOnDeath(_C: Context, L: lua_State): number {
   const _whichItem = lua_touserdata(L, 1);
+  void(_whichItem);
+  _whichItem;
   _whichItem;
   const _flag = lua_toboolean(L, 2);
   _flag;
@@ -4261,6 +4420,8 @@ function SetItemPawnable(_C: Context, L: lua_State): number {
  */
 function SetItemPlayer(_C: Context, L: lua_State): number {
   const _whichItem = lua_touserdata(L, 1);
+  void(_whichItem);
+  _whichItem;
   _whichItem;
   const _whichPlayer = lua_touserdata(L, 2);
   _whichPlayer;
@@ -4274,6 +4435,8 @@ function SetItemPlayer(_C: Context, L: lua_State): number {
  */
 function SetItemInvulnerable(_C: Context, L: lua_State): number {
   const _whichItem = lua_touserdata(L, 1);
+  void(_whichItem);
+  _whichItem;
   _whichItem;
   const _flag = lua_toboolean(L, 2);
   _flag;
@@ -4286,6 +4449,8 @@ function SetItemInvulnerable(_C: Context, L: lua_State): number {
  */
 function IsItemInvulnerable(_C: Context, L: lua_State): number {
   const _whichItem = lua_touserdata(L, 1);
+  void(_whichItem);
+  _whichItem;
   _whichItem;
   console.warn('IsItemInvulnerable was called but is not implemented :(');
   lua_pushboolean(L, false);
@@ -4297,6 +4462,8 @@ function IsItemInvulnerable(_C: Context, L: lua_State): number {
  */
 function SetItemVisible(_C: Context, L: lua_State): number {
   const _whichItem = lua_touserdata(L, 1);
+  void(_whichItem);
+  _whichItem;
   _whichItem;
   const _show = lua_toboolean(L, 2);
   console.warn('SetItemVisible was called but is not implemented :(');
@@ -4308,6 +4475,8 @@ function SetItemVisible(_C: Context, L: lua_State): number {
  */
 function IsItemVisible(_C: Context, L: lua_State): number {
   const _whichItem = lua_touserdata(L, 1);
+  void(_whichItem);
+  _whichItem;
   _whichItem;
   console.warn('IsItemVisible was called but is not implemented :(');
   lua_pushboolean(L, false);
@@ -4319,6 +4488,8 @@ function IsItemVisible(_C: Context, L: lua_State): number {
  */
 function IsItemOwned(_C: Context, L: lua_State): number {
   const _whichItem = lua_touserdata(L, 1);
+  void(_whichItem);
+  _whichItem;
   _whichItem;
   console.warn('IsItemOwned was called but is not implemented :(');
   lua_pushboolean(L, false);
@@ -4330,6 +4501,8 @@ function IsItemOwned(_C: Context, L: lua_State): number {
  */
 function IsItemPowerup(_C: Context, L: lua_State): number {
   const _whichItem = lua_touserdata(L, 1);
+  void(_whichItem);
+  _whichItem;
   _whichItem;
   console.warn('IsItemPowerup was called but is not implemented :(');
   lua_pushboolean(L, false);
@@ -4341,6 +4514,8 @@ function IsItemPowerup(_C: Context, L: lua_State): number {
  */
 function IsItemSellable(_C: Context, L: lua_State): number {
   const _whichItem = lua_touserdata(L, 1);
+  void(_whichItem);
+  _whichItem;
   _whichItem;
   console.warn('IsItemSellable was called but is not implemented :(');
   lua_pushboolean(L, false);
@@ -4352,6 +4527,8 @@ function IsItemSellable(_C: Context, L: lua_State): number {
  */
 function IsItemPawnable(_C: Context, L: lua_State): number {
   const _whichItem = lua_touserdata(L, 1);
+  void(_whichItem);
+  _whichItem;
   _whichItem;
   console.warn('IsItemPawnable was called but is not implemented :(');
   lua_pushboolean(L, false);
@@ -4393,6 +4570,7 @@ function IsItemIdPawnable(_C: Context, L: lua_State): number {
  */
 function EnumItemsInRect(_C: Context, L: lua_State): number {
   const _r = lua_touserdata(L, 1);
+  void(_r);
   const _filter = lua_touserdata(L, 2);
   const _actionFunc = luaL_ref(L, LUA_REGISTRYINDEX);
   console.warn('EnumItemsInRect was called but is not implemented :(');
@@ -4404,6 +4582,8 @@ function EnumItemsInRect(_C: Context, L: lua_State): number {
  */
 function GetItemLevel(_C: Context, L: lua_State): number {
   const _whichItem = lua_touserdata(L, 1);
+  void(_whichItem);
+  _whichItem;
   _whichItem;
   console.warn('GetItemLevel was called but is not implemented :(');
   lua_pushinteger(L, 0);
@@ -4415,6 +4595,8 @@ function GetItemLevel(_C: Context, L: lua_State): number {
  */
 function GetItemType(_C: Context, L: lua_State): number {
   const _whichItem = lua_touserdata(L, 1);
+  void(_whichItem);
+  _whichItem;
   _whichItem;
   console.warn('GetItemType was called but is not implemented :(');
   lua_pushlightuserdata(L, { name: 'FAKE' });
@@ -4426,6 +4608,8 @@ function GetItemType(_C: Context, L: lua_State): number {
  */
 function SetItemDropID(_C: Context, L: lua_State): number {
   const _whichItem = lua_touserdata(L, 1);
+  void(_whichItem);
+  _whichItem;
   _whichItem;
   const _unitId = luaL_checkinteger(L, 2);
   console.warn('SetItemDropID was called but is not implemented :(');
@@ -4437,6 +4621,8 @@ function SetItemDropID(_C: Context, L: lua_State): number {
  */
 function GetItemName(_C: Context, L: lua_State): number {
   const _whichItem = lua_touserdata(L, 1);
+  void(_whichItem);
+  _whichItem;
   _whichItem;
   console.warn('GetItemName was called but is not implemented :(');
   lua_pushstring(L, '');
@@ -4448,6 +4634,8 @@ function GetItemName(_C: Context, L: lua_State): number {
  */
 function GetItemCharges(_C: Context, L: lua_State): number {
   const _whichItem = lua_touserdata(L, 1);
+  void(_whichItem);
+  _whichItem;
   _whichItem;
   console.warn('GetItemCharges was called but is not implemented :(');
   lua_pushinteger(L, 0);
@@ -4459,6 +4647,8 @@ function GetItemCharges(_C: Context, L: lua_State): number {
  */
 function SetItemCharges(_C: Context, L: lua_State): number {
   const _whichItem = lua_touserdata(L, 1);
+  void(_whichItem);
+  _whichItem;
   _whichItem;
   const _charges = luaL_checkinteger(L, 2);
   console.warn('SetItemCharges was called but is not implemented :(');
@@ -4470,6 +4660,8 @@ function SetItemCharges(_C: Context, L: lua_State): number {
  */
 function GetItemUserData(_C: Context, L: lua_State): number {
   const _whichItem = lua_touserdata(L, 1);
+  void(_whichItem);
+  _whichItem;
   _whichItem;
   console.warn('GetItemUserData was called but is not implemented :(');
   lua_pushinteger(L, 0);
@@ -4481,6 +4673,8 @@ function GetItemUserData(_C: Context, L: lua_State): number {
  */
 function SetItemUserData(_C: Context, L: lua_State): number {
   const _whichItem = lua_touserdata(L, 1);
+  void(_whichItem);
+  _whichItem;
   _whichItem;
   const _data = luaL_checkinteger(L, 2);
   console.warn('SetItemUserData was called but is not implemented :(');
@@ -4507,6 +4701,8 @@ function CreateUnit(_C: Context, L: lua_State): number {
  */
 function CreateUnitByName(_C: Context, L: lua_State): number {
   const _whichPlayer = lua_touserdata(L, 1);
+  void(_whichPlayer);
+  _whichPlayer;
   _whichPlayer;
   const _unitname = luaL_checkstring(L, 2);
   const _x = luaL_checknumber(L, 3);
@@ -4522,9 +4718,11 @@ function CreateUnitByName(_C: Context, L: lua_State): number {
  */
 function CreateUnitAtLoc(_C: Context, L: lua_State): number {
   const _id = lua_touserdata(L, 1);
+  void(_id);
   const _unitid = luaL_checkinteger(L, 2);
   const _whichLocation = lua_touserdata(L, 3);
   const _face = luaL_checknumber(L, 4);
+  void(_face);
   console.warn('CreateUnitAtLoc was called but is not implemented :(');
   lua_pushlightuserdata(L, { name: 'FAKE' });
   return 1;
@@ -4535,9 +4733,11 @@ function CreateUnitAtLoc(_C: Context, L: lua_State): number {
  */
 function CreateUnitAtLocByName(_C: Context, L: lua_State): number {
   const _id = lua_touserdata(L, 1);
+  void(_id);
   const _unitname = luaL_checkstring(L, 2);
   const _whichLocation = lua_touserdata(L, 3);
   const _face = luaL_checknumber(L, 4);
+  void(_face);
   console.warn('CreateUnitAtLocByName was called but is not implemented :(');
   lua_pushlightuserdata(L, { name: 'FAKE' });
   return 1;
@@ -4548,6 +4748,8 @@ function CreateUnitAtLocByName(_C: Context, L: lua_State): number {
  */
 function CreateCorpse(_C: Context, L: lua_State): number {
   const _whichPlayer = lua_touserdata(L, 1);
+  void(_whichPlayer);
+  _whichPlayer;
   _whichPlayer;
   const _unitid = luaL_checkinteger(L, 2);
   const _x = luaL_checknumber(L, 3);
@@ -4563,6 +4765,8 @@ function CreateCorpse(_C: Context, L: lua_State): number {
  */
 function KillUnit(_C: Context, L: lua_State): number {
   const _whichUnit = lua_touserdata(L, 1);
+  void(_whichUnit);
+  _whichUnit;
   _whichUnit;
   console.warn('KillUnit was called but is not implemented :(');
   return 0;
@@ -4573,6 +4777,8 @@ function KillUnit(_C: Context, L: lua_State): number {
  */
 function RemoveUnit(_C: Context, L: lua_State): number {
   const _whichUnit = lua_touserdata(L, 1);
+  void(_whichUnit);
+  _whichUnit;
   _whichUnit;
   console.warn('RemoveUnit was called but is not implemented :(');
   return 0;
@@ -4583,6 +4789,8 @@ function RemoveUnit(_C: Context, L: lua_State): number {
  */
 function ShowUnit(_C: Context, L: lua_State): number {
   const _whichUnit = lua_touserdata(L, 1);
+  void(_whichUnit);
+  _whichUnit;
   _whichUnit;
   const _show = lua_toboolean(L, 2);
   console.warn('ShowUnit was called but is not implemented :(');
@@ -4594,6 +4802,8 @@ function ShowUnit(_C: Context, L: lua_State): number {
  */
 function SetUnitState(_C: Context, L: lua_State): number {
   const _whichUnit = lua_touserdata(L, 1);
+  void(_whichUnit);
+  _whichUnit;
   _whichUnit;
   const _whichUnitState = lua_touserdata(L, 2);
   const _newVal = luaL_checknumber(L, 3);
@@ -4606,6 +4816,8 @@ function SetUnitState(_C: Context, L: lua_State): number {
  */
 function SetUnitX(_C: Context, L: lua_State): number {
   const _whichUnit = lua_touserdata(L, 1);
+  void(_whichUnit);
+  _whichUnit;
   _whichUnit;
   const _newX = luaL_checknumber(L, 2);
   console.warn('SetUnitX was called but is not implemented :(');
@@ -4617,6 +4829,8 @@ function SetUnitX(_C: Context, L: lua_State): number {
  */
 function SetUnitY(_C: Context, L: lua_State): number {
   const _whichUnit = lua_touserdata(L, 1);
+  void(_whichUnit);
+  _whichUnit;
   _whichUnit;
   const _newY = luaL_checknumber(L, 2);
   console.warn('SetUnitY was called but is not implemented :(');
@@ -4628,6 +4842,8 @@ function SetUnitY(_C: Context, L: lua_State): number {
  */
 function SetUnitPosition(_C: Context, L: lua_State): number {
   const _whichUnit = lua_touserdata(L, 1);
+  void(_whichUnit);
+  _whichUnit;
   _whichUnit;
   const _newX = luaL_checknumber(L, 2);
   const _newY = luaL_checknumber(L, 3);
@@ -4640,8 +4856,11 @@ function SetUnitPosition(_C: Context, L: lua_State): number {
  */
 function SetUnitPositionLoc(_C: Context, L: lua_State): number {
   const _whichUnit = lua_touserdata(L, 1);
+  void(_whichUnit);
+  _whichUnit;
   _whichUnit;
   const _whichLocation = lua_touserdata(L, 2);
+  void(_whichLocation);
   console.warn('SetUnitPositionLoc was called but is not implemented :(');
   return 0;
 }
@@ -4651,6 +4870,8 @@ function SetUnitPositionLoc(_C: Context, L: lua_State): number {
  */
 function SetUnitFacing(_C: Context, L: lua_State): number {
   const _whichUnit = lua_touserdata(L, 1);
+  void(_whichUnit);
+  _whichUnit;
   _whichUnit;
   const _facingAngle = luaL_checknumber(L, 2);
   console.warn('SetUnitFacing was called but is not implemented :(');
@@ -4662,6 +4883,8 @@ function SetUnitFacing(_C: Context, L: lua_State): number {
  */
 function SetUnitFacingTimed(_C: Context, L: lua_State): number {
   const _whichUnit = lua_touserdata(L, 1);
+  void(_whichUnit);
+  _whichUnit;
   _whichUnit;
   const _facingAngle = luaL_checknumber(L, 2);
   const _duration = luaL_checknumber(L, 3);
@@ -4674,6 +4897,8 @@ function SetUnitFacingTimed(_C: Context, L: lua_State): number {
  */
 function SetUnitMoveSpeed(_C: Context, L: lua_State): number {
   const _whichUnit = lua_touserdata(L, 1);
+  void(_whichUnit);
+  _whichUnit;
   _whichUnit;
   const _newSpeed = luaL_checknumber(L, 2);
   console.warn('SetUnitMoveSpeed was called but is not implemented :(');
@@ -4685,6 +4910,8 @@ function SetUnitMoveSpeed(_C: Context, L: lua_State): number {
  */
 function SetUnitFlyHeight(_C: Context, L: lua_State): number {
   const _whichUnit = lua_touserdata(L, 1);
+  void(_whichUnit);
+  _whichUnit;
   _whichUnit;
   const _newHeight = luaL_checknumber(L, 2);
   const _rate = luaL_checknumber(L, 3);
@@ -4697,6 +4924,8 @@ function SetUnitFlyHeight(_C: Context, L: lua_State): number {
  */
 function SetUnitTurnSpeed(_C: Context, L: lua_State): number {
   const _whichUnit = lua_touserdata(L, 1);
+  void(_whichUnit);
+  _whichUnit;
   _whichUnit;
   const _newTurnSpeed = luaL_checknumber(L, 2);
   console.warn('SetUnitTurnSpeed was called but is not implemented :(');
@@ -4708,6 +4937,8 @@ function SetUnitTurnSpeed(_C: Context, L: lua_State): number {
  */
 function SetUnitPropWindow(_C: Context, L: lua_State): number {
   const _whichUnit = lua_touserdata(L, 1);
+  void(_whichUnit);
+  _whichUnit;
   _whichUnit;
   const _newPropWindowAngle = luaL_checknumber(L, 2);
   console.warn('SetUnitPropWindow was called but is not implemented :(');
@@ -4719,6 +4950,8 @@ function SetUnitPropWindow(_C: Context, L: lua_State): number {
  */
 function SetUnitAcquireRange(_C: Context, L: lua_State): number {
   const _whichUnit = lua_touserdata(L, 1);
+  void(_whichUnit);
+  _whichUnit;
   _whichUnit;
   const _newAcquireRange = luaL_checknumber(L, 2);
   console.warn('SetUnitAcquireRange was called but is not implemented :(');
@@ -4730,6 +4963,8 @@ function SetUnitAcquireRange(_C: Context, L: lua_State): number {
  */
 function SetUnitCreepGuard(_C: Context, L: lua_State): number {
   const _whichUnit = lua_touserdata(L, 1);
+  void(_whichUnit);
+  _whichUnit;
   _whichUnit;
   const _creepGuard = lua_toboolean(L, 2);
   console.warn('SetUnitCreepGuard was called but is not implemented :(');
@@ -4741,6 +4976,8 @@ function SetUnitCreepGuard(_C: Context, L: lua_State): number {
  */
 function GetUnitAcquireRange(_C: Context, L: lua_State): number {
   const _whichUnit = lua_touserdata(L, 1);
+  void(_whichUnit);
+  _whichUnit;
   _whichUnit;
   console.warn('GetUnitAcquireRange was called but is not implemented :(');
   lua_pushnumber(L, 0);
@@ -4752,6 +4989,8 @@ function GetUnitAcquireRange(_C: Context, L: lua_State): number {
  */
 function GetUnitTurnSpeed(_C: Context, L: lua_State): number {
   const _whichUnit = lua_touserdata(L, 1);
+  void(_whichUnit);
+  _whichUnit;
   _whichUnit;
   console.warn('GetUnitTurnSpeed was called but is not implemented :(');
   lua_pushnumber(L, 0);
@@ -4763,6 +5002,8 @@ function GetUnitTurnSpeed(_C: Context, L: lua_State): number {
  */
 function GetUnitPropWindow(_C: Context, L: lua_State): number {
   const _whichUnit = lua_touserdata(L, 1);
+  void(_whichUnit);
+  _whichUnit;
   _whichUnit;
   console.warn('GetUnitPropWindow was called but is not implemented :(');
   lua_pushnumber(L, 0);
@@ -4774,6 +5015,8 @@ function GetUnitPropWindow(_C: Context, L: lua_State): number {
  */
 function GetUnitFlyHeight(_C: Context, L: lua_State): number {
   const _whichUnit = lua_touserdata(L, 1);
+  void(_whichUnit);
+  _whichUnit;
   _whichUnit;
   console.warn('GetUnitFlyHeight was called but is not implemented :(');
   lua_pushnumber(L, 0);
@@ -4785,6 +5028,8 @@ function GetUnitFlyHeight(_C: Context, L: lua_State): number {
  */
 function GetUnitDefaultAcquireRange(_C: Context, L: lua_State): number {
   const _whichUnit = lua_touserdata(L, 1);
+  void(_whichUnit);
+  _whichUnit;
   _whichUnit;
   console.warn('GetUnitDefaultAcquireRange was called but is not implemented :(');
   lua_pushnumber(L, 0);
@@ -4796,6 +5041,8 @@ function GetUnitDefaultAcquireRange(_C: Context, L: lua_State): number {
  */
 function GetUnitDefaultTurnSpeed(_C: Context, L: lua_State): number {
   const _whichUnit = lua_touserdata(L, 1);
+  void(_whichUnit);
+  _whichUnit;
   _whichUnit;
   console.warn('GetUnitDefaultTurnSpeed was called but is not implemented :(');
   lua_pushnumber(L, 0);
@@ -4807,6 +5054,8 @@ function GetUnitDefaultTurnSpeed(_C: Context, L: lua_State): number {
  */
 function GetUnitDefaultPropWindow(_C: Context, L: lua_State): number {
   const _whichUnit = lua_touserdata(L, 1);
+  void(_whichUnit);
+  _whichUnit;
   _whichUnit;
   console.warn('GetUnitDefaultPropWindow was called but is not implemented :(');
   lua_pushnumber(L, 0);
@@ -4818,6 +5067,8 @@ function GetUnitDefaultPropWindow(_C: Context, L: lua_State): number {
  */
 function GetUnitDefaultFlyHeight(_C: Context, L: lua_State): number {
   const _whichUnit = lua_touserdata(L, 1);
+  void(_whichUnit);
+  _whichUnit;
   _whichUnit;
   console.warn('GetUnitDefaultFlyHeight was called but is not implemented :(');
   lua_pushnumber(L, 0);
@@ -4829,6 +5080,8 @@ function GetUnitDefaultFlyHeight(_C: Context, L: lua_State): number {
  */
 function SetUnitOwner(_C: Context, L: lua_State): number {
   const _whichUnit = lua_touserdata(L, 1);
+  void(_whichUnit);
+  _whichUnit;
   _whichUnit;
   const _whichPlayer = lua_touserdata(L, 2);
   _whichPlayer;
@@ -4842,6 +5095,8 @@ function SetUnitOwner(_C: Context, L: lua_State): number {
  */
 function SetUnitColor(_C: Context, L: lua_State): number {
   const _whichUnit = lua_touserdata(L, 1);
+  void(_whichUnit);
+  _whichUnit;
   _whichUnit;
   const _whichColor = lua_touserdata(L, 2);
   console.warn('SetUnitColor was called but is not implemented :(');
@@ -4853,6 +5108,8 @@ function SetUnitColor(_C: Context, L: lua_State): number {
  */
 function SetUnitScale(_C: Context, L: lua_State): number {
   const _whichUnit = lua_touserdata(L, 1);
+  void(_whichUnit);
+  _whichUnit;
   _whichUnit;
   const _scaleX = luaL_checknumber(L, 2);
   const _scaleY = luaL_checknumber(L, 3);
@@ -4866,6 +5123,8 @@ function SetUnitScale(_C: Context, L: lua_State): number {
  */
 function SetUnitTimeScale(_C: Context, L: lua_State): number {
   const _whichUnit = lua_touserdata(L, 1);
+  void(_whichUnit);
+  _whichUnit;
   _whichUnit;
   const _timeScale = luaL_checknumber(L, 2);
   _timeScale;
@@ -4878,6 +5137,8 @@ function SetUnitTimeScale(_C: Context, L: lua_State): number {
  */
 function SetUnitBlendTime(_C: Context, L: lua_State): number {
   const _whichUnit = lua_touserdata(L, 1);
+  void(_whichUnit);
+  _whichUnit;
   _whichUnit;
   const _blendTime = luaL_checknumber(L, 2);
   console.warn('SetUnitBlendTime was called but is not implemented :(');
@@ -4889,6 +5150,8 @@ function SetUnitBlendTime(_C: Context, L: lua_State): number {
  */
 function SetUnitVertexColor(_C: Context, L: lua_State): number {
   const _whichUnit = lua_touserdata(L, 1);
+  void(_whichUnit);
+  _whichUnit;
   _whichUnit;
   const _red = luaL_checkinteger(L, 2);
   const _green = luaL_checkinteger(L, 3);
@@ -4903,6 +5166,8 @@ function SetUnitVertexColor(_C: Context, L: lua_State): number {
  */
 function QueueUnitAnimation(_C: Context, L: lua_State): number {
   const _whichUnit = lua_touserdata(L, 1);
+  void(_whichUnit);
+  _whichUnit;
   _whichUnit;
   const _whichAnimation = luaL_checkstring(L, 2);
   console.warn('QueueUnitAnimation was called but is not implemented :(');
@@ -4914,6 +5179,8 @@ function QueueUnitAnimation(_C: Context, L: lua_State): number {
  */
 function SetUnitAnimation(_C: Context, L: lua_State): number {
   const _whichUnit = lua_touserdata(L, 1);
+  void(_whichUnit);
+  _whichUnit;
   _whichUnit;
   const _whichAnimation = luaL_checkstring(L, 2);
   console.warn('SetUnitAnimation was called but is not implemented :(');
@@ -4925,6 +5192,8 @@ function SetUnitAnimation(_C: Context, L: lua_State): number {
  */
 function SetUnitAnimationByIndex(_C: Context, L: lua_State): number {
   const _whichUnit = lua_touserdata(L, 1);
+  void(_whichUnit);
+  _whichUnit;
   _whichUnit;
   const _whichAnimation = luaL_checkinteger(L, 2);
   console.warn('SetUnitAnimationByIndex was called but is not implemented :(');
@@ -4936,6 +5205,8 @@ function SetUnitAnimationByIndex(_C: Context, L: lua_State): number {
  */
 function SetUnitAnimationWithRarity(_C: Context, L: lua_State): number {
   const _whichUnit = lua_touserdata(L, 1);
+  void(_whichUnit);
+  _whichUnit;
   _whichUnit;
   const _whichAnimation = luaL_checkstring(L, 2);
   const _rarity = lua_touserdata(L, 3);
@@ -4948,6 +5219,8 @@ function SetUnitAnimationWithRarity(_C: Context, L: lua_State): number {
  */
 function AddUnitAnimationProperties(_C: Context, L: lua_State): number {
   const _whichUnit = lua_touserdata(L, 1);
+  void(_whichUnit);
+  _whichUnit;
   _whichUnit;
   const _animProperties = luaL_checkstring(L, 2);
   const _add = lua_toboolean(L, 3);
@@ -4960,6 +5233,8 @@ function AddUnitAnimationProperties(_C: Context, L: lua_State): number {
  */
 function SetUnitLookAt(_C: Context, L: lua_State): number {
   const _whichUnit = lua_touserdata(L, 1);
+  void(_whichUnit);
+  _whichUnit;
   _whichUnit;
   const _whichBone = luaL_checkstring(L, 2);
   const _lookAtTarget = lua_touserdata(L, 3);
@@ -4975,6 +5250,8 @@ function SetUnitLookAt(_C: Context, L: lua_State): number {
  */
 function ResetUnitLookAt(_C: Context, L: lua_State): number {
   const _whichUnit = lua_touserdata(L, 1);
+  void(_whichUnit);
+  _whichUnit;
   _whichUnit;
   console.warn('ResetUnitLookAt was called but is not implemented :(');
   return 0;
@@ -4985,6 +5262,8 @@ function ResetUnitLookAt(_C: Context, L: lua_State): number {
  */
 function SetUnitRescuable(_C: Context, L: lua_State): number {
   const _whichUnit = lua_touserdata(L, 1);
+  void(_whichUnit);
+  _whichUnit;
   _whichUnit;
   const _byWhichPlayer = lua_touserdata(L, 2);
   const _flag = lua_toboolean(L, 3);
@@ -4998,6 +5277,8 @@ function SetUnitRescuable(_C: Context, L: lua_State): number {
  */
 function SetUnitRescueRange(_C: Context, L: lua_State): number {
   const _whichUnit = lua_touserdata(L, 1);
+  void(_whichUnit);
+  _whichUnit;
   _whichUnit;
   const _range = luaL_checknumber(L, 2);
   console.warn('SetUnitRescueRange was called but is not implemented :(');
@@ -5161,6 +5442,8 @@ function GetHeroLevel(_C: Context, L: lua_State): number {
  */
 function GetUnitLevel(_C: Context, L: lua_State): number {
   const _whichUnit = lua_touserdata(L, 1);
+  void(_whichUnit);
+  _whichUnit;
   _whichUnit;
   console.warn('GetUnitLevel was called but is not implemented :(');
   lua_pushinteger(L, 0);
@@ -5213,6 +5496,8 @@ function SelectHeroSkill(_C: Context, L: lua_State): number {
  */
 function GetUnitAbilityLevel(_C: Context, L: lua_State): number {
   const _whichUnit = lua_touserdata(L, 1);
+  void(_whichUnit);
+  _whichUnit;
   _whichUnit;
   const _abilcode = luaL_checkinteger(L, 2);
   console.warn('GetUnitAbilityLevel was called but is not implemented :(');
@@ -5225,6 +5510,8 @@ function GetUnitAbilityLevel(_C: Context, L: lua_State): number {
  */
 function DecUnitAbilityLevel(_C: Context, L: lua_State): number {
   const _whichUnit = lua_touserdata(L, 1);
+  void(_whichUnit);
+  _whichUnit;
   _whichUnit;
   const _abilcode = luaL_checkinteger(L, 2);
   console.warn('DecUnitAbilityLevel was called but is not implemented :(');
@@ -5237,6 +5524,8 @@ function DecUnitAbilityLevel(_C: Context, L: lua_State): number {
  */
 function IncUnitAbilityLevel(_C: Context, L: lua_State): number {
   const _whichUnit = lua_touserdata(L, 1);
+  void(_whichUnit);
+  _whichUnit;
   _whichUnit;
   const _abilcode = luaL_checkinteger(L, 2);
   console.warn('IncUnitAbilityLevel was called but is not implemented :(');
@@ -5249,6 +5538,8 @@ function IncUnitAbilityLevel(_C: Context, L: lua_State): number {
  */
 function SetUnitAbilityLevel(_C: Context, L: lua_State): number {
   const _whichUnit = lua_touserdata(L, 1);
+  void(_whichUnit);
+  _whichUnit;
   _whichUnit;
   const _abilcode = luaL_checkinteger(L, 2);
   const _level = luaL_checkinteger(L, 3);
@@ -5291,6 +5582,8 @@ function ReviveHeroLoc(_C: Context, L: lua_State): number {
  */
 function SetUnitExploded(_C: Context, L: lua_State): number {
   const _whichUnit = lua_touserdata(L, 1);
+  void(_whichUnit);
+  _whichUnit;
   _whichUnit;
   const _exploded = lua_toboolean(L, 2);
   console.warn('SetUnitExploded was called but is not implemented :(');
@@ -5302,6 +5595,8 @@ function SetUnitExploded(_C: Context, L: lua_State): number {
  */
 function SetUnitInvulnerable(_C: Context, L: lua_State): number {
   const _whichUnit = lua_touserdata(L, 1);
+  void(_whichUnit);
+  _whichUnit;
   _whichUnit;
   const _flag = lua_toboolean(L, 2);
   _flag;
@@ -5314,6 +5609,8 @@ function SetUnitInvulnerable(_C: Context, L: lua_State): number {
  */
 function PauseUnit(_C: Context, L: lua_State): number {
   const _whichUnit = lua_touserdata(L, 1);
+  void(_whichUnit);
+  _whichUnit;
   _whichUnit;
   const _flag = lua_toboolean(L, 2);
   _flag;
@@ -5336,6 +5633,8 @@ function IsUnitPaused(_C: Context, L: lua_State): number {
  */
 function SetUnitPathing(_C: Context, L: lua_State): number {
   const _whichUnit = lua_touserdata(L, 1);
+  void(_whichUnit);
+  _whichUnit;
   _whichUnit;
   const _flag = lua_toboolean(L, 2);
   _flag;
@@ -5359,6 +5658,8 @@ function ClearSelection(_C: Context, _L: lua_State): number {
  */
 function SelectUnit(_C: Context, L: lua_State): number {
   const _whichUnit = lua_touserdata(L, 1);
+  void(_whichUnit);
+  _whichUnit;
   _whichUnit;
   const _flag = lua_toboolean(L, 2);
   _flag;
@@ -5371,6 +5672,8 @@ function SelectUnit(_C: Context, L: lua_State): number {
  */
 function GetUnitPointValue(_C: Context, L: lua_State): number {
   const _whichUnit = lua_touserdata(L, 1);
+  void(_whichUnit);
+  _whichUnit;
   _whichUnit;
   console.warn('GetUnitPointValue was called but is not implemented :(');
   lua_pushinteger(L, 0);
@@ -5392,6 +5695,8 @@ function GetUnitPointValueByType(_C: Context, L: lua_State): number {
  */
 function UnitAddItem(_C: Context, L: lua_State): number {
   const _whichUnit = lua_touserdata(L, 1);
+  void(_whichUnit);
+  _whichUnit;
   _whichUnit;
   const _whichItem = lua_touserdata(L, 2);
   console.warn('UnitAddItem was called but is not implemented :(');
@@ -5404,6 +5709,8 @@ function UnitAddItem(_C: Context, L: lua_State): number {
  */
 function UnitAddItemById(_C: Context, L: lua_State): number {
   const _whichUnit = lua_touserdata(L, 1);
+  void(_whichUnit);
+  _whichUnit;
   _whichUnit;
   const _itemId = luaL_checkinteger(L, 2);
   console.warn('UnitAddItemById was called but is not implemented :(');
@@ -5416,6 +5723,8 @@ function UnitAddItemById(_C: Context, L: lua_State): number {
  */
 function UnitAddItemToSlotById(_C: Context, L: lua_State): number {
   const _whichUnit = lua_touserdata(L, 1);
+  void(_whichUnit);
+  _whichUnit;
   _whichUnit;
   const _itemId = luaL_checkinteger(L, 2);
   const _itemSlot = luaL_checkinteger(L, 3);
@@ -5429,6 +5738,8 @@ function UnitAddItemToSlotById(_C: Context, L: lua_State): number {
  */
 function UnitRemoveItem(_C: Context, L: lua_State): number {
   const _whichUnit = lua_touserdata(L, 1);
+  void(_whichUnit);
+  _whichUnit;
   _whichUnit;
   const _whichItem = lua_touserdata(L, 2);
   console.warn('UnitRemoveItem was called but is not implemented :(');
@@ -5440,6 +5751,8 @@ function UnitRemoveItem(_C: Context, L: lua_State): number {
  */
 function UnitRemoveItemFromSlot(_C: Context, L: lua_State): number {
   const _whichUnit = lua_touserdata(L, 1);
+  void(_whichUnit);
+  _whichUnit;
   _whichUnit;
   const _itemSlot = luaL_checkinteger(L, 2);
   console.warn('UnitRemoveItemFromSlot was called but is not implemented :(');
@@ -5452,6 +5765,8 @@ function UnitRemoveItemFromSlot(_C: Context, L: lua_State): number {
  */
 function UnitHasItem(_C: Context, L: lua_State): number {
   const _whichUnit = lua_touserdata(L, 1);
+  void(_whichUnit);
+  _whichUnit;
   _whichUnit;
   const _whichItem = lua_touserdata(L, 2);
   console.warn('UnitHasItem was called but is not implemented :(');
@@ -5464,6 +5779,8 @@ function UnitHasItem(_C: Context, L: lua_State): number {
  */
 function UnitItemInSlot(_C: Context, L: lua_State): number {
   const _whichUnit = lua_touserdata(L, 1);
+  void(_whichUnit);
+  _whichUnit;
   _whichUnit;
   const _itemSlot = luaL_checkinteger(L, 2);
   console.warn('UnitItemInSlot was called but is not implemented :(');
@@ -5476,6 +5793,8 @@ function UnitItemInSlot(_C: Context, L: lua_State): number {
  */
 function UnitInventorySize(_C: Context, L: lua_State): number {
   const _whichUnit = lua_touserdata(L, 1);
+  void(_whichUnit);
+  _whichUnit;
   _whichUnit;
   console.warn('UnitInventorySize was called but is not implemented :(');
   lua_pushinteger(L, 0);
@@ -5487,6 +5806,8 @@ function UnitInventorySize(_C: Context, L: lua_State): number {
  */
 function UnitDropItemPoint(_C: Context, L: lua_State): number {
   const _whichUnit = lua_touserdata(L, 1);
+  void(_whichUnit);
+  _whichUnit;
   _whichUnit;
   const _whichItem = lua_touserdata(L, 2);
   const _x = luaL_checknumber(L, 3);
@@ -5501,6 +5822,8 @@ function UnitDropItemPoint(_C: Context, L: lua_State): number {
  */
 function UnitDropItemSlot(_C: Context, L: lua_State): number {
   const _whichUnit = lua_touserdata(L, 1);
+  void(_whichUnit);
+  _whichUnit;
   _whichUnit;
   const _whichItem = lua_touserdata(L, 2);
   const _slot = luaL_checkinteger(L, 3);
@@ -5514,6 +5837,8 @@ function UnitDropItemSlot(_C: Context, L: lua_State): number {
  */
 function UnitDropItemTarget(_C: Context, L: lua_State): number {
   const _whichUnit = lua_touserdata(L, 1);
+  void(_whichUnit);
+  _whichUnit;
   _whichUnit;
   const _whichItem = lua_touserdata(L, 2);
   const _target = lua_touserdata(L, 3);
@@ -5527,6 +5852,8 @@ function UnitDropItemTarget(_C: Context, L: lua_State): number {
  */
 function UnitUseItem(_C: Context, L: lua_State): number {
   const _whichUnit = lua_touserdata(L, 1);
+  void(_whichUnit);
+  _whichUnit;
   _whichUnit;
   const _whichItem = lua_touserdata(L, 2);
   console.warn('UnitUseItem was called but is not implemented :(');
@@ -5539,6 +5866,8 @@ function UnitUseItem(_C: Context, L: lua_State): number {
  */
 function UnitUseItemPoint(_C: Context, L: lua_State): number {
   const _whichUnit = lua_touserdata(L, 1);
+  void(_whichUnit);
+  _whichUnit;
   _whichUnit;
   const _whichItem = lua_touserdata(L, 2);
   const _x = luaL_checknumber(L, 3);
@@ -5553,6 +5882,8 @@ function UnitUseItemPoint(_C: Context, L: lua_State): number {
  */
 function UnitUseItemTarget(_C: Context, L: lua_State): number {
   const _whichUnit = lua_touserdata(L, 1);
+  void(_whichUnit);
+  _whichUnit;
   _whichUnit;
   const _whichItem = lua_touserdata(L, 2);
   const _target = lua_touserdata(L, 3);
@@ -5566,6 +5897,8 @@ function UnitUseItemTarget(_C: Context, L: lua_State): number {
  */
 function GetUnitX(_C: Context, L: lua_State): number {
   const _whichUnit = lua_touserdata(L, 1);
+  void(_whichUnit);
+  _whichUnit;
   _whichUnit;
   console.warn('GetUnitX was called but is not implemented :(');
   lua_pushnumber(L, 0);
@@ -5577,6 +5910,8 @@ function GetUnitX(_C: Context, L: lua_State): number {
  */
 function GetUnitY(_C: Context, L: lua_State): number {
   const _whichUnit = lua_touserdata(L, 1);
+  void(_whichUnit);
+  _whichUnit;
   _whichUnit;
   console.warn('GetUnitY was called but is not implemented :(');
   lua_pushnumber(L, 0);
@@ -5588,6 +5923,8 @@ function GetUnitY(_C: Context, L: lua_State): number {
  */
 function GetUnitLoc(_C: Context, L: lua_State): number {
   const _whichUnit = lua_touserdata(L, 1);
+  void(_whichUnit);
+  _whichUnit;
   _whichUnit;
   console.warn('GetUnitLoc was called but is not implemented :(');
   lua_pushlightuserdata(L, { name: 'FAKE' });
@@ -5599,6 +5936,8 @@ function GetUnitLoc(_C: Context, L: lua_State): number {
  */
 function GetUnitFacing(_C: Context, L: lua_State): number {
   const _whichUnit = lua_touserdata(L, 1);
+  void(_whichUnit);
+  _whichUnit;
   _whichUnit;
   console.warn('GetUnitFacing was called but is not implemented :(');
   lua_pushnumber(L, 0);
@@ -5610,6 +5949,8 @@ function GetUnitFacing(_C: Context, L: lua_State): number {
  */
 function GetUnitMoveSpeed(_C: Context, L: lua_State): number {
   const _whichUnit = lua_touserdata(L, 1);
+  void(_whichUnit);
+  _whichUnit;
   _whichUnit;
   console.warn('GetUnitMoveSpeed was called but is not implemented :(');
   lua_pushnumber(L, 0);
@@ -5621,6 +5962,8 @@ function GetUnitMoveSpeed(_C: Context, L: lua_State): number {
  */
 function GetUnitDefaultMoveSpeed(_C: Context, L: lua_State): number {
   const _whichUnit = lua_touserdata(L, 1);
+  void(_whichUnit);
+  _whichUnit;
   _whichUnit;
   console.warn('GetUnitDefaultMoveSpeed was called but is not implemented :(');
   lua_pushnumber(L, 0);
@@ -5632,6 +5975,8 @@ function GetUnitDefaultMoveSpeed(_C: Context, L: lua_State): number {
  */
 function GetUnitState(_C: Context, L: lua_State): number {
   const _whichUnit = lua_touserdata(L, 1);
+  void(_whichUnit);
+  _whichUnit;
   _whichUnit;
   const _whichUnitState = lua_touserdata(L, 2);
   console.warn('GetUnitState was called but is not implemented :(');
@@ -5655,6 +6000,8 @@ function GetOwningPlayer(_C: Context, L: lua_State): number {
  */
 function GetUnitTypeId(_C: Context, L: lua_State): number {
   const _whichUnit = lua_touserdata(L, 1);
+  void(_whichUnit);
+  _whichUnit;
   _whichUnit;
   console.warn('GetUnitTypeId was called but is not implemented :(');
   lua_pushinteger(L, 0);
@@ -5666,6 +6013,8 @@ function GetUnitTypeId(_C: Context, L: lua_State): number {
  */
 function GetUnitRace(_C: Context, L: lua_State): number {
   const _whichUnit = lua_touserdata(L, 1);
+  void(_whichUnit);
+  _whichUnit;
   _whichUnit;
   console.warn('GetUnitRace was called but is not implemented :(');
   lua_pushlightuserdata(L, { name: 'FAKE' });
@@ -5677,6 +6026,8 @@ function GetUnitRace(_C: Context, L: lua_State): number {
  */
 function GetUnitName(_C: Context, L: lua_State): number {
   const _whichUnit = lua_touserdata(L, 1);
+  void(_whichUnit);
+  _whichUnit;
   _whichUnit;
   console.warn('GetUnitName was called but is not implemented :(');
   lua_pushstring(L, '');
@@ -5688,6 +6039,8 @@ function GetUnitName(_C: Context, L: lua_State): number {
  */
 function GetUnitFoodUsed(_C: Context, L: lua_State): number {
   const _whichUnit = lua_touserdata(L, 1);
+  void(_whichUnit);
+  _whichUnit;
   _whichUnit;
   console.warn('GetUnitFoodUsed was called but is not implemented :(');
   lua_pushinteger(L, 0);
@@ -5699,6 +6052,8 @@ function GetUnitFoodUsed(_C: Context, L: lua_State): number {
  */
 function GetUnitFoodMade(_C: Context, L: lua_State): number {
   const _whichUnit = lua_touserdata(L, 1);
+  void(_whichUnit);
+  _whichUnit;
   _whichUnit;
   console.warn('GetUnitFoodMade was called but is not implemented :(');
   lua_pushinteger(L, 0);
@@ -5730,6 +6085,8 @@ function GetFoodUsed(_C: Context, L: lua_State): number {
  */
 function SetUnitUseFood(_C: Context, L: lua_State): number {
   const _whichUnit = lua_touserdata(L, 1);
+  void(_whichUnit);
+  _whichUnit;
   _whichUnit;
   const _useFood = lua_toboolean(L, 2);
   console.warn('SetUnitUseFood was called but is not implemented :(');
@@ -5741,6 +6098,8 @@ function SetUnitUseFood(_C: Context, L: lua_State): number {
  */
 function GetUnitRallyPoint(_C: Context, L: lua_State): number {
   const _whichUnit = lua_touserdata(L, 1);
+  void(_whichUnit);
+  _whichUnit;
   _whichUnit;
   console.warn('GetUnitRallyPoint was called but is not implemented :(');
   lua_pushlightuserdata(L, { name: 'FAKE' });
@@ -5752,6 +6111,8 @@ function GetUnitRallyPoint(_C: Context, L: lua_State): number {
  */
 function GetUnitRallyUnit(_C: Context, L: lua_State): number {
   const _whichUnit = lua_touserdata(L, 1);
+  void(_whichUnit);
+  _whichUnit;
   _whichUnit;
   console.warn('GetUnitRallyUnit was called but is not implemented :(');
   lua_pushlightuserdata(L, { name: 'FAKE' });
@@ -5763,6 +6124,8 @@ function GetUnitRallyUnit(_C: Context, L: lua_State): number {
  */
 function GetUnitRallyDestructable(_C: Context, L: lua_State): number {
   const _whichUnit = lua_touserdata(L, 1);
+  void(_whichUnit);
+  _whichUnit;
   _whichUnit;
   console.warn('GetUnitRallyDestructable was called but is not implemented :(');
   lua_pushlightuserdata(L, { name: 'FAKE' });
@@ -5774,6 +6137,8 @@ function GetUnitRallyDestructable(_C: Context, L: lua_State): number {
  */
 function IsUnitInGroup(_C: Context, L: lua_State): number {
   const _whichUnit = lua_touserdata(L, 1);
+  void(_whichUnit);
+  _whichUnit;
   _whichUnit;
   const _whichGroup = lua_touserdata(L, 2);
   console.warn('IsUnitInGroup was called but is not implemented :(');
@@ -5786,6 +6151,8 @@ function IsUnitInGroup(_C: Context, L: lua_State): number {
  */
 function IsUnitInForce(_C: Context, L: lua_State): number {
   const _whichUnit = lua_touserdata(L, 1);
+  void(_whichUnit);
+  _whichUnit;
   _whichUnit;
   const _whichForce = lua_touserdata(L, 2);
   console.warn('IsUnitInForce was called but is not implemented :(');
@@ -5798,6 +6165,8 @@ function IsUnitInForce(_C: Context, L: lua_State): number {
  */
 function IsUnitOwnedByPlayer(_C: Context, L: lua_State): number {
   const _whichUnit = lua_touserdata(L, 1);
+  void(_whichUnit);
+  _whichUnit;
   _whichUnit;
   const _whichPlayer = lua_touserdata(L, 2);
   _whichPlayer;
@@ -5811,6 +6180,8 @@ function IsUnitOwnedByPlayer(_C: Context, L: lua_State): number {
  */
 function IsUnitAlly(_C: Context, L: lua_State): number {
   const _whichUnit = lua_touserdata(L, 1);
+  void(_whichUnit);
+  _whichUnit;
   _whichUnit;
   const _whichPlayer = lua_touserdata(L, 2);
   _whichPlayer;
@@ -5824,6 +6195,8 @@ function IsUnitAlly(_C: Context, L: lua_State): number {
  */
 function IsUnitEnemy(_C: Context, L: lua_State): number {
   const _whichUnit = lua_touserdata(L, 1);
+  void(_whichUnit);
+  _whichUnit;
   _whichUnit;
   const _whichPlayer = lua_touserdata(L, 2);
   _whichPlayer;
@@ -5837,6 +6210,8 @@ function IsUnitEnemy(_C: Context, L: lua_State): number {
  */
 function IsUnitVisible(_C: Context, L: lua_State): number {
   const _whichUnit = lua_touserdata(L, 1);
+  void(_whichUnit);
+  _whichUnit;
   _whichUnit;
   const _whichPlayer = lua_touserdata(L, 2);
   _whichPlayer;
@@ -5850,6 +6225,8 @@ function IsUnitVisible(_C: Context, L: lua_State): number {
  */
 function IsUnitDetected(_C: Context, L: lua_State): number {
   const _whichUnit = lua_touserdata(L, 1);
+  void(_whichUnit);
+  _whichUnit;
   _whichUnit;
   const _whichPlayer = lua_touserdata(L, 2);
   _whichPlayer;
@@ -5863,6 +6240,8 @@ function IsUnitDetected(_C: Context, L: lua_State): number {
  */
 function IsUnitInvisible(_C: Context, L: lua_State): number {
   const _whichUnit = lua_touserdata(L, 1);
+  void(_whichUnit);
+  _whichUnit;
   _whichUnit;
   const _whichPlayer = lua_touserdata(L, 2);
   _whichPlayer;
@@ -5876,6 +6255,8 @@ function IsUnitInvisible(_C: Context, L: lua_State): number {
  */
 function IsUnitFogged(_C: Context, L: lua_State): number {
   const _whichUnit = lua_touserdata(L, 1);
+  void(_whichUnit);
+  _whichUnit;
   _whichUnit;
   const _whichPlayer = lua_touserdata(L, 2);
   _whichPlayer;
@@ -5889,6 +6270,8 @@ function IsUnitFogged(_C: Context, L: lua_State): number {
  */
 function IsUnitMasked(_C: Context, L: lua_State): number {
   const _whichUnit = lua_touserdata(L, 1);
+  void(_whichUnit);
+  _whichUnit;
   _whichUnit;
   const _whichPlayer = lua_touserdata(L, 2);
   _whichPlayer;
@@ -5902,6 +6285,8 @@ function IsUnitMasked(_C: Context, L: lua_State): number {
  */
 function IsUnitSelected(_C: Context, L: lua_State): number {
   const _whichUnit = lua_touserdata(L, 1);
+  void(_whichUnit);
+  _whichUnit;
   _whichUnit;
   const _whichPlayer = lua_touserdata(L, 2);
   _whichPlayer;
@@ -5915,6 +6300,8 @@ function IsUnitSelected(_C: Context, L: lua_State): number {
  */
 function IsUnitRace(_C: Context, L: lua_State): number {
   const _whichUnit = lua_touserdata(L, 1);
+  void(_whichUnit);
+  _whichUnit;
   _whichUnit;
   const _whichRace = lua_touserdata(L, 2);
   console.warn('IsUnitRace was called but is not implemented :(');
@@ -5927,6 +6314,8 @@ function IsUnitRace(_C: Context, L: lua_State): number {
  */
 function IsUnitType(_C: Context, L: lua_State): number {
   const _whichUnit = lua_touserdata(L, 1);
+  void(_whichUnit);
+  _whichUnit;
   _whichUnit;
   const _whichUnitType = lua_touserdata(L, 2);
   console.warn('IsUnitType was called but is not implemented :(');
@@ -5939,6 +6328,8 @@ function IsUnitType(_C: Context, L: lua_State): number {
  */
 function IsUnit(_C: Context, L: lua_State): number {
   const _whichUnit = lua_touserdata(L, 1);
+  void(_whichUnit);
+  _whichUnit;
   _whichUnit;
   const _whichSpecifiedUnit = lua_touserdata(L, 2);
   console.warn('IsUnit was called but is not implemented :(');
@@ -5951,6 +6342,8 @@ function IsUnit(_C: Context, L: lua_State): number {
  */
 function IsUnitInRange(_C: Context, L: lua_State): number {
   const _whichUnit = lua_touserdata(L, 1);
+  void(_whichUnit);
+  _whichUnit;
   _whichUnit;
   const _otherUnit = lua_touserdata(L, 2);
   const _distance = luaL_checknumber(L, 3);
@@ -5964,6 +6357,8 @@ function IsUnitInRange(_C: Context, L: lua_State): number {
  */
 function IsUnitInRangeXY(_C: Context, L: lua_State): number {
   const _whichUnit = lua_touserdata(L, 1);
+  void(_whichUnit);
+  _whichUnit;
   _whichUnit;
   const _x = luaL_checknumber(L, 2);
   _x;
@@ -5980,8 +6375,11 @@ function IsUnitInRangeXY(_C: Context, L: lua_State): number {
  */
 function IsUnitInRangeLoc(_C: Context, L: lua_State): number {
   const _whichUnit = lua_touserdata(L, 1);
+  void(_whichUnit);
+  _whichUnit;
   _whichUnit;
   const _whichLocation = lua_touserdata(L, 2);
+  void(_whichLocation);
   const _distance = luaL_checknumber(L, 3);
   console.warn('IsUnitInRangeLoc was called but is not implemented :(');
   lua_pushboolean(L, false);
@@ -5993,6 +6391,8 @@ function IsUnitInRangeLoc(_C: Context, L: lua_State): number {
  */
 function IsUnitHidden(_C: Context, L: lua_State): number {
   const _whichUnit = lua_touserdata(L, 1);
+  void(_whichUnit);
+  _whichUnit;
   _whichUnit;
   console.warn('IsUnitHidden was called but is not implemented :(');
   lua_pushboolean(L, false);
@@ -6004,6 +6404,8 @@ function IsUnitHidden(_C: Context, L: lua_State): number {
  */
 function IsUnitIllusion(_C: Context, L: lua_State): number {
   const _whichUnit = lua_touserdata(L, 1);
+  void(_whichUnit);
+  _whichUnit;
   _whichUnit;
   console.warn('IsUnitIllusion was called but is not implemented :(');
   lua_pushboolean(L, false);
@@ -6015,6 +6417,8 @@ function IsUnitIllusion(_C: Context, L: lua_State): number {
  */
 function IsUnitInTransport(_C: Context, L: lua_State): number {
   const _whichUnit = lua_touserdata(L, 1);
+  void(_whichUnit);
+  _whichUnit;
   _whichUnit;
   const _whichTransport = lua_touserdata(L, 2);
   console.warn('IsUnitInTransport was called but is not implemented :(');
@@ -6027,6 +6431,8 @@ function IsUnitInTransport(_C: Context, L: lua_State): number {
  */
 function IsUnitLoaded(_C: Context, L: lua_State): number {
   const _whichUnit = lua_touserdata(L, 1);
+  void(_whichUnit);
+  _whichUnit;
   _whichUnit;
   console.warn('IsUnitLoaded was called but is not implemented :(');
   lua_pushboolean(L, false);
@@ -6059,6 +6465,8 @@ function IsUnitIdType(_C: Context, L: lua_State): number {
  */
 function UnitShareVision(_C: Context, L: lua_State): number {
   const _whichUnit = lua_touserdata(L, 1);
+  void(_whichUnit);
+  _whichUnit;
   _whichUnit;
   const _whichPlayer = lua_touserdata(L, 2);
   _whichPlayer;
@@ -6072,6 +6480,8 @@ function UnitShareVision(_C: Context, L: lua_State): number {
  */
 function UnitSuspendDecay(_C: Context, L: lua_State): number {
   const _whichUnit = lua_touserdata(L, 1);
+  void(_whichUnit);
+  _whichUnit;
   _whichUnit;
   const _suspend = lua_toboolean(L, 2);
   console.warn('UnitSuspendDecay was called but is not implemented :(');
@@ -6083,6 +6493,8 @@ function UnitSuspendDecay(_C: Context, L: lua_State): number {
  */
 function UnitAddType(_C: Context, L: lua_State): number {
   const _whichUnit = lua_touserdata(L, 1);
+  void(_whichUnit);
+  _whichUnit;
   _whichUnit;
   const _whichUnitType = lua_touserdata(L, 2);
   console.warn('UnitAddType was called but is not implemented :(');
@@ -6095,6 +6507,8 @@ function UnitAddType(_C: Context, L: lua_State): number {
  */
 function UnitRemoveType(_C: Context, L: lua_State): number {
   const _whichUnit = lua_touserdata(L, 1);
+  void(_whichUnit);
+  _whichUnit;
   _whichUnit;
   const _whichUnitType = lua_touserdata(L, 2);
   console.warn('UnitRemoveType was called but is not implemented :(');
@@ -6107,6 +6521,8 @@ function UnitRemoveType(_C: Context, L: lua_State): number {
  */
 function UnitAddAbility(_C: Context, L: lua_State): number {
   const _whichUnit = lua_touserdata(L, 1);
+  void(_whichUnit);
+  _whichUnit;
   _whichUnit;
   const _abilityId = luaL_checkinteger(L, 2);
   console.warn('UnitAddAbility was called but is not implemented :(');
@@ -6119,6 +6535,8 @@ function UnitAddAbility(_C: Context, L: lua_State): number {
  */
 function UnitRemoveAbility(_C: Context, L: lua_State): number {
   const _whichUnit = lua_touserdata(L, 1);
+  void(_whichUnit);
+  _whichUnit;
   _whichUnit;
   const _abilityId = luaL_checkinteger(L, 2);
   console.warn('UnitRemoveAbility was called but is not implemented :(');
@@ -6131,6 +6549,8 @@ function UnitRemoveAbility(_C: Context, L: lua_State): number {
  */
 function UnitMakeAbilityPermanent(_C: Context, L: lua_State): number {
   const _whichUnit = lua_touserdata(L, 1);
+  void(_whichUnit);
+  _whichUnit;
   _whichUnit;
   const _permanent = lua_toboolean(L, 2);
   const _abilityId = luaL_checkinteger(L, 3);
@@ -6144,6 +6564,8 @@ function UnitMakeAbilityPermanent(_C: Context, L: lua_State): number {
  */
 function UnitRemoveBuffs(_C: Context, L: lua_State): number {
   const _whichUnit = lua_touserdata(L, 1);
+  void(_whichUnit);
+  _whichUnit;
   _whichUnit;
   const _removePositive = lua_toboolean(L, 2);
   const _removeNegative = lua_toboolean(L, 3);
@@ -6156,6 +6578,8 @@ function UnitRemoveBuffs(_C: Context, L: lua_State): number {
  */
 function UnitRemoveBuffsEx(_C: Context, L: lua_State): number {
   const _whichUnit = lua_touserdata(L, 1);
+  void(_whichUnit);
+  _whichUnit;
   _whichUnit;
   const _removePositive = lua_toboolean(L, 2);
   const _removeNegative = lua_toboolean(L, 3);
@@ -6173,6 +6597,8 @@ function UnitRemoveBuffsEx(_C: Context, L: lua_State): number {
  */
 function UnitHasBuffsEx(_C: Context, L: lua_State): number {
   const _whichUnit = lua_touserdata(L, 1);
+  void(_whichUnit);
+  _whichUnit;
   _whichUnit;
   const _removePositive = lua_toboolean(L, 2);
   const _removeNegative = lua_toboolean(L, 3);
@@ -6191,6 +6617,8 @@ function UnitHasBuffsEx(_C: Context, L: lua_State): number {
  */
 function UnitCountBuffsEx(_C: Context, L: lua_State): number {
   const _whichUnit = lua_touserdata(L, 1);
+  void(_whichUnit);
+  _whichUnit;
   _whichUnit;
   const _removePositive = lua_toboolean(L, 2);
   const _removeNegative = lua_toboolean(L, 3);
@@ -6209,6 +6637,8 @@ function UnitCountBuffsEx(_C: Context, L: lua_State): number {
  */
 function UnitAddSleep(_C: Context, L: lua_State): number {
   const _whichUnit = lua_touserdata(L, 1);
+  void(_whichUnit);
+  _whichUnit;
   _whichUnit;
   const _add = lua_toboolean(L, 2);
   console.warn('UnitAddSleep was called but is not implemented :(');
@@ -6220,6 +6650,8 @@ function UnitAddSleep(_C: Context, L: lua_State): number {
  */
 function UnitCanSleep(_C: Context, L: lua_State): number {
   const _whichUnit = lua_touserdata(L, 1);
+  void(_whichUnit);
+  _whichUnit;
   _whichUnit;
   console.warn('UnitCanSleep was called but is not implemented :(');
   lua_pushboolean(L, false);
@@ -6231,6 +6663,8 @@ function UnitCanSleep(_C: Context, L: lua_State): number {
  */
 function UnitAddSleepPerm(_C: Context, L: lua_State): number {
   const _whichUnit = lua_touserdata(L, 1);
+  void(_whichUnit);
+  _whichUnit;
   _whichUnit;
   const _add = lua_toboolean(L, 2);
   console.warn('UnitAddSleepPerm was called but is not implemented :(');
@@ -6242,6 +6676,8 @@ function UnitAddSleepPerm(_C: Context, L: lua_State): number {
  */
 function UnitCanSleepPerm(_C: Context, L: lua_State): number {
   const _whichUnit = lua_touserdata(L, 1);
+  void(_whichUnit);
+  _whichUnit;
   _whichUnit;
   console.warn('UnitCanSleepPerm was called but is not implemented :(');
   lua_pushboolean(L, false);
@@ -6253,6 +6689,8 @@ function UnitCanSleepPerm(_C: Context, L: lua_State): number {
  */
 function UnitIsSleeping(_C: Context, L: lua_State): number {
   const _whichUnit = lua_touserdata(L, 1);
+  void(_whichUnit);
+  _whichUnit;
   _whichUnit;
   console.warn('UnitIsSleeping was called but is not implemented :(');
   lua_pushboolean(L, false);
@@ -6264,6 +6702,8 @@ function UnitIsSleeping(_C: Context, L: lua_State): number {
  */
 function UnitWakeUp(_C: Context, L: lua_State): number {
   const _whichUnit = lua_touserdata(L, 1);
+  void(_whichUnit);
+  _whichUnit;
   _whichUnit;
   console.warn('UnitWakeUp was called but is not implemented :(');
   return 0;
@@ -6274,6 +6714,8 @@ function UnitWakeUp(_C: Context, L: lua_State): number {
  */
 function UnitApplyTimedLife(_C: Context, L: lua_State): number {
   const _whichUnit = lua_touserdata(L, 1);
+  void(_whichUnit);
+  _whichUnit;
   _whichUnit;
   const _buffId = luaL_checkinteger(L, 2);
   const _duration = luaL_checknumber(L, 3);
@@ -6286,6 +6728,8 @@ function UnitApplyTimedLife(_C: Context, L: lua_State): number {
  */
 function UnitIgnoreAlarm(_C: Context, L: lua_State): number {
   const _whichUnit = lua_touserdata(L, 1);
+  void(_whichUnit);
+  _whichUnit;
   _whichUnit;
   const _flag = lua_toboolean(L, 2);
   _flag;
@@ -6299,6 +6743,8 @@ function UnitIgnoreAlarm(_C: Context, L: lua_State): number {
  */
 function UnitIgnoreAlarmToggled(_C: Context, L: lua_State): number {
   const _whichUnit = lua_touserdata(L, 1);
+  void(_whichUnit);
+  _whichUnit;
   _whichUnit;
   console.warn('UnitIgnoreAlarmToggled was called but is not implemented :(');
   lua_pushboolean(L, false);
@@ -6310,6 +6756,8 @@ function UnitIgnoreAlarmToggled(_C: Context, L: lua_State): number {
  */
 function UnitResetCooldown(_C: Context, L: lua_State): number {
   const _whichUnit = lua_touserdata(L, 1);
+  void(_whichUnit);
+  _whichUnit;
   _whichUnit;
   console.warn('UnitResetCooldown was called but is not implemented :(');
   return 0;
@@ -6320,6 +6768,8 @@ function UnitResetCooldown(_C: Context, L: lua_State): number {
  */
 function UnitSetConstructionProgress(_C: Context, L: lua_State): number {
   const _whichUnit = lua_touserdata(L, 1);
+  void(_whichUnit);
+  _whichUnit;
   _whichUnit;
   const _constructionPercentage = luaL_checkinteger(L, 2);
   console.warn('UnitSetConstructionProgress was called but is not implemented :(');
@@ -6331,6 +6781,8 @@ function UnitSetConstructionProgress(_C: Context, L: lua_State): number {
  */
 function UnitSetUpgradeProgress(_C: Context, L: lua_State): number {
   const _whichUnit = lua_touserdata(L, 1);
+  void(_whichUnit);
+  _whichUnit;
   _whichUnit;
   const _upgradePercentage = luaL_checkinteger(L, 2);
   console.warn('UnitSetUpgradeProgress was called but is not implemented :(');
@@ -6342,6 +6794,8 @@ function UnitSetUpgradeProgress(_C: Context, L: lua_State): number {
  */
 function UnitPauseTimedLife(_C: Context, L: lua_State): number {
   const _whichUnit = lua_touserdata(L, 1);
+  void(_whichUnit);
+  _whichUnit;
   _whichUnit;
   const _flag = lua_toboolean(L, 2);
   _flag;
@@ -6354,6 +6808,8 @@ function UnitPauseTimedLife(_C: Context, L: lua_State): number {
  */
 function UnitSetUsesAltIcon(_C: Context, L: lua_State): number {
   const _whichUnit = lua_touserdata(L, 1);
+  void(_whichUnit);
+  _whichUnit;
   _whichUnit;
   const _flag = lua_toboolean(L, 2);
   _flag;
@@ -6366,6 +6822,8 @@ function UnitSetUsesAltIcon(_C: Context, L: lua_State): number {
  */
 function UnitDamagePoint(_C: Context, L: lua_State): number {
   const _whichUnit = lua_touserdata(L, 1);
+  void(_whichUnit);
+  _whichUnit;
   _whichUnit;
   const _delay = luaL_checknumber(L, 2);
   const _radius = luaL_checknumber(L, 3);
@@ -6387,6 +6845,8 @@ function UnitDamagePoint(_C: Context, L: lua_State): number {
  */
 function UnitDamageTarget(_C: Context, L: lua_State): number {
   const _whichUnit = lua_touserdata(L, 1);
+  void(_whichUnit);
+  _whichUnit;
   _whichUnit;
   const _target = lua_touserdata(L, 2);
   const _amount = luaL_checknumber(L, 3);
@@ -6405,6 +6865,8 @@ function UnitDamageTarget(_C: Context, L: lua_State): number {
  */
 function IssueImmediateOrder(_C: Context, L: lua_State): number {
   const _whichUnit = lua_touserdata(L, 1);
+  void(_whichUnit);
+  _whichUnit;
   _whichUnit;
   const _order = luaL_checkstring(L, 2);
   console.warn('IssueImmediateOrder was called but is not implemented :(');
@@ -6417,6 +6879,8 @@ function IssueImmediateOrder(_C: Context, L: lua_State): number {
  */
 function IssueImmediateOrderById(_C: Context, L: lua_State): number {
   const _whichUnit = lua_touserdata(L, 1);
+  void(_whichUnit);
+  _whichUnit;
   _whichUnit;
   const _order = luaL_checkinteger(L, 2);
   console.warn('IssueImmediateOrderById was called but is not implemented :(');
@@ -6429,6 +6893,8 @@ function IssueImmediateOrderById(_C: Context, L: lua_State): number {
  */
 function IssuePointOrder(_C: Context, L: lua_State): number {
   const _whichUnit = lua_touserdata(L, 1);
+  void(_whichUnit);
+  _whichUnit;
   _whichUnit;
   const _order = luaL_checkstring(L, 2);
   const _x = luaL_checknumber(L, 3);
@@ -6443,6 +6909,8 @@ function IssuePointOrder(_C: Context, L: lua_State): number {
  */
 function IssuePointOrderLoc(_C: Context, L: lua_State): number {
   const _whichUnit = lua_touserdata(L, 1);
+  void(_whichUnit);
+  _whichUnit;
   _whichUnit;
   const _order = luaL_checkstring(L, 2);
   const _whichLocation = lua_touserdata(L, 3);
@@ -6456,6 +6924,8 @@ function IssuePointOrderLoc(_C: Context, L: lua_State): number {
  */
 function IssuePointOrderById(_C: Context, L: lua_State): number {
   const _whichUnit = lua_touserdata(L, 1);
+  void(_whichUnit);
+  _whichUnit;
   _whichUnit;
   const _order = luaL_checkinteger(L, 2);
   const _x = luaL_checknumber(L, 3);
@@ -6470,6 +6940,8 @@ function IssuePointOrderById(_C: Context, L: lua_State): number {
  */
 function IssuePointOrderByIdLoc(_C: Context, L: lua_State): number {
   const _whichUnit = lua_touserdata(L, 1);
+  void(_whichUnit);
+  _whichUnit;
   _whichUnit;
   const _order = luaL_checkinteger(L, 2);
   const _whichLocation = lua_touserdata(L, 3);
@@ -6483,6 +6955,8 @@ function IssuePointOrderByIdLoc(_C: Context, L: lua_State): number {
  */
 function IssueTargetOrder(_C: Context, L: lua_State): number {
   const _whichUnit = lua_touserdata(L, 1);
+  void(_whichUnit);
+  _whichUnit;
   _whichUnit;
   const _order = luaL_checkstring(L, 2);
   const _targetWidget = lua_touserdata(L, 3);
@@ -6496,6 +6970,8 @@ function IssueTargetOrder(_C: Context, L: lua_State): number {
  */
 function IssueTargetOrderById(_C: Context, L: lua_State): number {
   const _whichUnit = lua_touserdata(L, 1);
+  void(_whichUnit);
+  _whichUnit;
   _whichUnit;
   const _order = luaL_checkinteger(L, 2);
   const _targetWidget = lua_touserdata(L, 3);
@@ -6509,6 +6985,8 @@ function IssueTargetOrderById(_C: Context, L: lua_State): number {
  */
 function IssueInstantPointOrder(_C: Context, L: lua_State): number {
   const _whichUnit = lua_touserdata(L, 1);
+  void(_whichUnit);
+  _whichUnit;
   _whichUnit;
   const _order = luaL_checkstring(L, 2);
   const _x = luaL_checknumber(L, 3);
@@ -6524,6 +7002,8 @@ function IssueInstantPointOrder(_C: Context, L: lua_State): number {
  */
 function IssueInstantPointOrderById(_C: Context, L: lua_State): number {
   const _whichUnit = lua_touserdata(L, 1);
+  void(_whichUnit);
+  _whichUnit;
   _whichUnit;
   const _order = luaL_checkinteger(L, 2);
   const _x = luaL_checknumber(L, 3);
@@ -6539,6 +7019,8 @@ function IssueInstantPointOrderById(_C: Context, L: lua_State): number {
  */
 function IssueInstantTargetOrder(_C: Context, L: lua_State): number {
   const _whichUnit = lua_touserdata(L, 1);
+  void(_whichUnit);
+  _whichUnit;
   _whichUnit;
   const _order = luaL_checkstring(L, 2);
   const _targetWidget = lua_touserdata(L, 3);
@@ -6553,6 +7035,8 @@ function IssueInstantTargetOrder(_C: Context, L: lua_State): number {
  */
 function IssueInstantTargetOrderById(_C: Context, L: lua_State): number {
   const _whichUnit = lua_touserdata(L, 1);
+  void(_whichUnit);
+  _whichUnit;
   _whichUnit;
   const _order = luaL_checkinteger(L, 2);
   const _targetWidget = lua_touserdata(L, 3);
@@ -6671,6 +7155,8 @@ function IssueNeutralTargetOrderById(_C: Context, L: lua_State): number {
  */
 function GetUnitCurrentOrder(_C: Context, L: lua_State): number {
   const _whichUnit = lua_touserdata(L, 1);
+  void(_whichUnit);
+  _whichUnit;
   _whichUnit;
   console.warn('GetUnitCurrentOrder was called but is not implemented :(');
   lua_pushinteger(L, 0);
@@ -6682,6 +7168,8 @@ function GetUnitCurrentOrder(_C: Context, L: lua_State): number {
  */
 function SetResourceAmount(_C: Context, L: lua_State): number {
   const _whichUnit = lua_touserdata(L, 1);
+  void(_whichUnit);
+  _whichUnit;
   _whichUnit;
   const _amount = luaL_checkinteger(L, 2);
   console.warn('SetResourceAmount was called but is not implemented :(');
@@ -6693,6 +7181,8 @@ function SetResourceAmount(_C: Context, L: lua_State): number {
  */
 function AddResourceAmount(_C: Context, L: lua_State): number {
   const _whichUnit = lua_touserdata(L, 1);
+  void(_whichUnit);
+  _whichUnit;
   _whichUnit;
   const _amount = luaL_checkinteger(L, 2);
   console.warn('AddResourceAmount was called but is not implemented :(');
@@ -6704,6 +7194,8 @@ function AddResourceAmount(_C: Context, L: lua_State): number {
  */
 function GetResourceAmount(_C: Context, L: lua_State): number {
   const _whichUnit = lua_touserdata(L, 1);
+  void(_whichUnit);
+  _whichUnit;
   _whichUnit;
   console.warn('GetResourceAmount was called but is not implemented :(');
   lua_pushinteger(L, 0);
@@ -6779,6 +7271,8 @@ function AddItemToAllStock(_C: Context, L: lua_State): number {
  */
 function AddItemToStock(_C: Context, L: lua_State): number {
   const _whichUnit = lua_touserdata(L, 1);
+  void(_whichUnit);
+  _whichUnit;
   _whichUnit;
   const _itemId = luaL_checkinteger(L, 2);
   const _currentStock = luaL_checkinteger(L, 3);
@@ -6803,6 +7297,8 @@ function AddUnitToAllStock(_C: Context, L: lua_State): number {
  */
 function AddUnitToStock(_C: Context, L: lua_State): number {
   const _whichUnit = lua_touserdata(L, 1);
+  void(_whichUnit);
+  _whichUnit;
   _whichUnit;
   const _unitId = luaL_checkinteger(L, 2);
   const _currentStock = luaL_checkinteger(L, 3);
@@ -6825,6 +7321,8 @@ function RemoveItemFromAllStock(_C: Context, L: lua_State): number {
  */
 function RemoveItemFromStock(_C: Context, L: lua_State): number {
   const _whichUnit = lua_touserdata(L, 1);
+  void(_whichUnit);
+  _whichUnit;
   _whichUnit;
   const _itemId = luaL_checkinteger(L, 2);
   console.warn('RemoveItemFromStock was called but is not implemented :(');
@@ -6845,6 +7343,8 @@ function RemoveUnitFromAllStock(_C: Context, L: lua_State): number {
  */
 function RemoveUnitFromStock(_C: Context, L: lua_State): number {
   const _whichUnit = lua_touserdata(L, 1);
+  void(_whichUnit);
+  _whichUnit;
   _whichUnit;
   const _unitId = luaL_checkinteger(L, 2);
   console.warn('RemoveUnitFromStock was called but is not implemented :(');
@@ -6874,6 +7374,8 @@ function SetAllUnitTypeSlots(_C: Context, L: lua_State): number {
  */
 function SetItemTypeSlots(_C: Context, L: lua_State): number {
   const _whichUnit = lua_touserdata(L, 1);
+  void(_whichUnit);
+  _whichUnit;
   _whichUnit;
   const _slots = luaL_checkinteger(L, 2);
   console.warn('SetItemTypeSlots was called but is not implemented :(');
@@ -6885,6 +7387,8 @@ function SetItemTypeSlots(_C: Context, L: lua_State): number {
  */
 function SetUnitTypeSlots(_C: Context, L: lua_State): number {
   const _whichUnit = lua_touserdata(L, 1);
+  void(_whichUnit);
+  _whichUnit;
   _whichUnit;
   const _slots = luaL_checkinteger(L, 2);
   console.warn('SetUnitTypeSlots was called but is not implemented :(');
@@ -6896,6 +7400,8 @@ function SetUnitTypeSlots(_C: Context, L: lua_State): number {
  */
 function GetUnitUserData(_C: Context, L: lua_State): number {
   const _whichUnit = lua_touserdata(L, 1);
+  void(_whichUnit);
+  _whichUnit;
   _whichUnit;
   console.warn('GetUnitUserData was called but is not implemented :(');
   lua_pushinteger(L, 0);
@@ -6907,6 +7413,8 @@ function GetUnitUserData(_C: Context, L: lua_State): number {
  */
 function SetUnitUserData(_C: Context, L: lua_State): number {
   const _whichUnit = lua_touserdata(L, 1);
+  void(_whichUnit);
+  _whichUnit;
   _whichUnit;
   const _data = luaL_checkinteger(L, 2);
   console.warn('SetUnitUserData was called but is not implemented :(');
@@ -6939,6 +7447,8 @@ function GetLocalPlayer(_C: Context, L: lua_State): number {
  */
 function IsPlayerAlly(_C: Context, L: lua_State): number {
   const _whichPlayer = lua_touserdata(L, 1);
+  void(_whichPlayer);
+  _whichPlayer;
   _whichPlayer;
   const _otherPlayer = lua_touserdata(L, 2);
   console.warn('IsPlayerAlly was called but is not implemented :(');
@@ -6951,6 +7461,8 @@ function IsPlayerAlly(_C: Context, L: lua_State): number {
  */
 function IsPlayerEnemy(_C: Context, L: lua_State): number {
   const _whichPlayer = lua_touserdata(L, 1);
+  void(_whichPlayer);
+  _whichPlayer;
   _whichPlayer;
   const _otherPlayer = lua_touserdata(L, 2);
   console.warn('IsPlayerEnemy was called but is not implemented :(');
@@ -6963,6 +7475,8 @@ function IsPlayerEnemy(_C: Context, L: lua_State): number {
  */
 function IsPlayerInForce(_C: Context, L: lua_State): number {
   const _whichPlayer = lua_touserdata(L, 1);
+  void(_whichPlayer);
+  _whichPlayer;
   _whichPlayer;
   const _whichForce = lua_touserdata(L, 2);
   console.warn('IsPlayerInForce was called but is not implemented :(');
@@ -6975,6 +7489,8 @@ function IsPlayerInForce(_C: Context, L: lua_State): number {
  */
 function IsPlayerObserver(_C: Context, L: lua_State): number {
   const _whichPlayer = lua_touserdata(L, 1);
+  void(_whichPlayer);
+  _whichPlayer;
   _whichPlayer;
   console.warn('IsPlayerObserver was called but is not implemented :(');
   lua_pushboolean(L, false);
@@ -7086,6 +7602,8 @@ function GetPlayerId(_C: Context, L: lua_State): number {
  */
 function GetPlayerUnitCount(_C: Context, L: lua_State): number {
   const _whichPlayer = lua_touserdata(L, 1);
+  void(_whichPlayer);
+  _whichPlayer;
   _whichPlayer;
   const _includeIncomplete = lua_toboolean(L, 2);
   console.warn('GetPlayerUnitCount was called but is not implemented :(');
@@ -7098,6 +7616,8 @@ function GetPlayerUnitCount(_C: Context, L: lua_State): number {
  */
 function GetPlayerTypedUnitCount(_C: Context, L: lua_State): number {
   const _whichPlayer = lua_touserdata(L, 1);
+  void(_whichPlayer);
+  _whichPlayer;
   _whichPlayer;
   const _unitName = luaL_checkstring(L, 2);
   const _includeIncomplete = lua_toboolean(L, 3);
@@ -7112,6 +7632,8 @@ function GetPlayerTypedUnitCount(_C: Context, L: lua_State): number {
  */
 function GetPlayerStructureCount(_C: Context, L: lua_State): number {
   const _whichPlayer = lua_touserdata(L, 1);
+  void(_whichPlayer);
+  _whichPlayer;
   _whichPlayer;
   const _includeIncomplete = lua_toboolean(L, 2);
   console.warn('GetPlayerStructureCount was called but is not implemented :(');
@@ -7124,6 +7646,8 @@ function GetPlayerStructureCount(_C: Context, L: lua_State): number {
  */
 function GetPlayerState(_C: Context, L: lua_State): number {
   const _whichPlayer = lua_touserdata(L, 1);
+  void(_whichPlayer);
+  _whichPlayer;
   _whichPlayer;
   const _whichPlayerState = lua_touserdata(L, 2);
   console.warn('GetPlayerState was called but is not implemented :(');
@@ -7136,6 +7660,8 @@ function GetPlayerState(_C: Context, L: lua_State): number {
  */
 function GetPlayerScore(_C: Context, L: lua_State): number {
   const _whichPlayer = lua_touserdata(L, 1);
+  void(_whichPlayer);
+  _whichPlayer;
   _whichPlayer;
   const _whichPlayerScore = lua_touserdata(L, 2);
   console.warn('GetPlayerScore was called but is not implemented :(');
@@ -7160,6 +7686,8 @@ function GetPlayerAlliance(_C: Context, L: lua_State): number {
  */
 function GetPlayerHandicap(_C: Context, L: lua_State): number {
   const _whichPlayer = lua_touserdata(L, 1);
+  void(_whichPlayer);
+  _whichPlayer;
   _whichPlayer;
   console.warn('GetPlayerHandicap was called but is not implemented :(');
   lua_pushnumber(L, 0);
@@ -7171,6 +7699,8 @@ function GetPlayerHandicap(_C: Context, L: lua_State): number {
  */
 function GetPlayerHandicapXP(_C: Context, L: lua_State): number {
   const _whichPlayer = lua_touserdata(L, 1);
+  void(_whichPlayer);
+  _whichPlayer;
   _whichPlayer;
   console.warn('GetPlayerHandicapXP was called but is not implemented :(');
   lua_pushnumber(L, 0);
@@ -7182,6 +7712,8 @@ function GetPlayerHandicapXP(_C: Context, L: lua_State): number {
  */
 function SetPlayerHandicap(_C: Context, L: lua_State): number {
   const _whichPlayer = lua_touserdata(L, 1);
+  void(_whichPlayer);
+  _whichPlayer;
   _whichPlayer;
   const _handicap = luaL_checknumber(L, 2);
   console.warn('SetPlayerHandicap was called but is not implemented :(');
@@ -7193,6 +7725,8 @@ function SetPlayerHandicap(_C: Context, L: lua_State): number {
  */
 function SetPlayerHandicapXP(_C: Context, L: lua_State): number {
   const _whichPlayer = lua_touserdata(L, 1);
+  void(_whichPlayer);
+  _whichPlayer;
   _whichPlayer;
   const _handicap = luaL_checknumber(L, 2);
   console.warn('SetPlayerHandicapXP was called but is not implemented :(');
@@ -7204,6 +7738,8 @@ function SetPlayerHandicapXP(_C: Context, L: lua_State): number {
  */
 function SetPlayerTechMaxAllowed(_C: Context, L: lua_State): number {
   const _whichPlayer = lua_touserdata(L, 1);
+  void(_whichPlayer);
+  _whichPlayer;
   _whichPlayer;
   const _techid = luaL_checkinteger(L, 2);
   _techid;
@@ -7217,6 +7753,8 @@ function SetPlayerTechMaxAllowed(_C: Context, L: lua_State): number {
  */
 function GetPlayerTechMaxAllowed(_C: Context, L: lua_State): number {
   const _whichPlayer = lua_touserdata(L, 1);
+  void(_whichPlayer);
+  _whichPlayer;
   _whichPlayer;
   const _techid = luaL_checkinteger(L, 2);
   _techid;
@@ -7230,6 +7768,8 @@ function GetPlayerTechMaxAllowed(_C: Context, L: lua_State): number {
  */
 function AddPlayerTechResearched(_C: Context, L: lua_State): number {
   const _whichPlayer = lua_touserdata(L, 1);
+  void(_whichPlayer);
+  _whichPlayer;
   _whichPlayer;
   const _techid = luaL_checkinteger(L, 2);
   _techid;
@@ -7244,6 +7784,8 @@ function AddPlayerTechResearched(_C: Context, L: lua_State): number {
  */
 function SetPlayerTechResearched(_C: Context, L: lua_State): number {
   const _whichPlayer = lua_touserdata(L, 1);
+  void(_whichPlayer);
+  _whichPlayer;
   _whichPlayer;
   const _techid = luaL_checkinteger(L, 2);
   _techid;
@@ -7257,6 +7799,8 @@ function SetPlayerTechResearched(_C: Context, L: lua_State): number {
  */
 function GetPlayerTechResearched(_C: Context, L: lua_State): number {
   const _whichPlayer = lua_touserdata(L, 1);
+  void(_whichPlayer);
+  _whichPlayer;
   _whichPlayer;
   const _techid = luaL_checkinteger(L, 2);
   _techid;
@@ -7271,6 +7815,8 @@ function GetPlayerTechResearched(_C: Context, L: lua_State): number {
  */
 function GetPlayerTechCount(_C: Context, L: lua_State): number {
   const _whichPlayer = lua_touserdata(L, 1);
+  void(_whichPlayer);
+  _whichPlayer;
   _whichPlayer;
   const _techid = luaL_checkinteger(L, 2);
   _techid;
@@ -7285,6 +7831,8 @@ function GetPlayerTechCount(_C: Context, L: lua_State): number {
  */
 function SetPlayerUnitsOwner(_C: Context, L: lua_State): number {
   const _whichPlayer = lua_touserdata(L, 1);
+  void(_whichPlayer);
+  _whichPlayer;
   _whichPlayer;
   const _newOwner = luaL_checkinteger(L, 2);
   console.warn('SetPlayerUnitsOwner was called but is not implemented :(');
@@ -7296,6 +7844,8 @@ function SetPlayerUnitsOwner(_C: Context, L: lua_State): number {
  */
 function CripplePlayer(_C: Context, L: lua_State): number {
   const _whichPlayer = lua_touserdata(L, 1);
+  void(_whichPlayer);
+  _whichPlayer;
   _whichPlayer;
   const _toWhichPlayers = lua_touserdata(L, 2);
   const _flag = lua_toboolean(L, 3);
@@ -7309,6 +7859,8 @@ function CripplePlayer(_C: Context, L: lua_State): number {
  */
 function SetPlayerAbilityAvailable(_C: Context, L: lua_State): number {
   const _whichPlayer = lua_touserdata(L, 1);
+  void(_whichPlayer);
+  _whichPlayer;
   _whichPlayer;
   const _abilid = luaL_checkinteger(L, 2);
   const _avail = lua_toboolean(L, 3);
@@ -7321,6 +7873,8 @@ function SetPlayerAbilityAvailable(_C: Context, L: lua_State): number {
  */
 function SetPlayerState(_C: Context, L: lua_State): number {
   const _whichPlayer = lua_touserdata(L, 1);
+  void(_whichPlayer);
+  _whichPlayer;
   _whichPlayer;
   const _whichPlayerState = lua_touserdata(L, 2);
   const _value = luaL_checkinteger(L, 3);
@@ -7333,6 +7887,8 @@ function SetPlayerState(_C: Context, L: lua_State): number {
  */
 function RemovePlayer(_C: Context, L: lua_State): number {
   const _whichPlayer = lua_touserdata(L, 1);
+  void(_whichPlayer);
+  _whichPlayer;
   _whichPlayer;
   const _gameResult = lua_touserdata(L, 2);
   console.warn('RemovePlayer was called but is not implemented :(');
@@ -7344,6 +7900,8 @@ function RemovePlayer(_C: Context, L: lua_State): number {
  */
 function CachePlayerHeroData(_C: Context, L: lua_State): number {
   const _whichPlayer = lua_touserdata(L, 1);
+  void(_whichPlayer);
+  _whichPlayer;
   _whichPlayer;
   console.warn('CachePlayerHeroData was called but is not implemented :(');
   return 0;
@@ -7572,6 +8130,7 @@ function ReloadGame(_C: Context, _L: lua_State): number {
  */
 function SetCampaignMenuRace(_C: Context, L: lua_State): number {
   const _r = lua_touserdata(L, 1);
+  void(_r);
   console.warn('SetCampaignMenuRace was called but is not implemented :(');
   return 0;
 }
@@ -7876,6 +8435,8 @@ function DialogAddQuitButton(_C: Context, L: lua_State): number {
  */
 function DialogDisplay(_C: Context, L: lua_State): number {
   const _whichPlayer = lua_touserdata(L, 1);
+  void(_whichPlayer);
+  _whichPlayer;
   _whichPlayer;
   const _whichDialog = lua_touserdata(L, 2);
   const _flag = lua_toboolean(L, 3);
@@ -9810,6 +10371,8 @@ function PauseGame(_C: Context, L: lua_State): number {
  */
 function UnitAddIndicator(_C: Context, L: lua_State): number {
   const _whichUnit = lua_touserdata(L, 1);
+  void(_whichUnit);
+  _whichUnit;
   _whichUnit;
   const _red = luaL_checkinteger(L, 2);
   const _green = luaL_checkinteger(L, 3);
@@ -11284,6 +11847,8 @@ function AdjustCameraField(_C: Context, L: lua_State): number {
  */
 function SetCameraTargetController(_C: Context, L: lua_State): number {
   const _whichUnit = lua_touserdata(L, 1);
+  void(_whichUnit);
+  _whichUnit;
   _whichUnit;
   const _xoffset = luaL_checknumber(L, 2);
   const _yoffset = luaL_checknumber(L, 3);
@@ -11297,6 +11862,8 @@ function SetCameraTargetController(_C: Context, L: lua_State): number {
  */
 function SetCameraOrientController(_C: Context, L: lua_State): number {
   const _whichUnit = lua_touserdata(L, 1);
+  void(_whichUnit);
+  _whichUnit;
   _whichUnit;
   const _xoffset = luaL_checknumber(L, 2);
   const _yoffset = luaL_checknumber(L, 3);
@@ -11480,6 +12047,7 @@ function CameraSetSmoothingFactor(_C: Context, L: lua_State): number {
  */
 function SetCineFilterTexture(_C: Context, L: lua_State): number {
   const _filename = luaL_checkstring(L, 1);
+  _filename;
   console.warn('SetCineFilterTexture was called but is not implemented :(');
   return 0;
 }
@@ -12339,13 +12907,21 @@ function TerrainDeformWave(_C: Context, L: lua_State): number {
   const _y = luaL_checknumber(L, 2);
   _y;
   const _dirX = luaL_checknumber(L, 3);
+  void(_dirX);
   const _dirY = luaL_checknumber(L, 4);
+  void(_dirY);
   const _distance = luaL_checknumber(L, 5);
+  void(_distance);
   const _speed = luaL_checknumber(L, 6);
+  void(_speed);
   const _radius = luaL_checknumber(L, 7);
+  void(_radius);
   const _depth = luaL_checknumber(L, 8);
+  void(_depth);
   const _trailTime = luaL_checkinteger(L, 9);
+  void(_trailTime);
   const _count = luaL_checkinteger(L, 10);
+  void(_count);
   console.warn('TerrainDeformWave was called but is not implemented :(');
   lua_pushlightuserdata(L, { name: 'FAKE' });
   return 1;
@@ -12999,6 +13575,7 @@ function CreateUbersplat(_C: Context, L: lua_State): number {
  */
 function DestroyUbersplat(_C: Context, L: lua_State): number {
   const _whichSplat = lua_touserdata(L, 1);
+  void(_whichSplat);
   console.warn('DestroyUbersplat was called but is not implemented :(');
   return 0;
 }
@@ -13008,6 +13585,7 @@ function DestroyUbersplat(_C: Context, L: lua_State): number {
  */
 function ResetUbersplat(_C: Context, L: lua_State): number {
   const _whichSplat = lua_touserdata(L, 1);
+  void(_whichSplat);
   console.warn('ResetUbersplat was called but is not implemented :(');
   return 0;
 }
@@ -13017,6 +13595,7 @@ function ResetUbersplat(_C: Context, L: lua_State): number {
  */
 function FinishUbersplat(_C: Context, L: lua_State): number {
   const _whichSplat = lua_touserdata(L, 1);
+  void(_whichSplat);
   console.warn('FinishUbersplat was called but is not implemented :(');
   return 0;
 }
@@ -13026,6 +13605,7 @@ function FinishUbersplat(_C: Context, L: lua_State): number {
  */
 function ShowUbersplat(_C: Context, L: lua_State): number {
   const _whichSplat = lua_touserdata(L, 1);
+  void(_whichSplat);
   const _flag = lua_toboolean(L, 2);
   _flag;
   console.warn('ShowUbersplat was called but is not implemented :(');
@@ -13037,6 +13617,7 @@ function ShowUbersplat(_C: Context, L: lua_State): number {
  */
 function SetUbersplatRender(_C: Context, L: lua_State): number {
   const _whichSplat = lua_touserdata(L, 1);
+  void(_whichSplat);
   const _flag = lua_toboolean(L, 2);
   _flag;
   console.warn('SetUbersplatRender was called but is not implemented :(');
@@ -13048,6 +13629,7 @@ function SetUbersplatRender(_C: Context, L: lua_State): number {
  */
 function SetUbersplatRenderAlways(_C: Context, L: lua_State): number {
   const _whichSplat = lua_touserdata(L, 1);
+  void(_whichSplat);
   const _flag = lua_toboolean(L, 2);
   _flag;
   console.warn('SetUbersplatRenderAlways was called but is not implemented :(');
@@ -13059,6 +13641,8 @@ function SetUbersplatRenderAlways(_C: Context, L: lua_State): number {
  */
 function SetBlight(_C: Context, L: lua_State): number {
   const _whichPlayer = lua_touserdata(L, 1);
+  void(_whichPlayer);
+  _whichPlayer;
   _whichPlayer;
   const _x = luaL_checknumber(L, 2);
   _x;
@@ -13066,6 +13650,7 @@ function SetBlight(_C: Context, L: lua_State): number {
   _y;
   const _radius = luaL_checknumber(L, 4);
   const _addBlight = lua_toboolean(L, 5);
+  void(_addBlight);
   console.warn('SetBlight was called but is not implemented :(');
   return 0;
 }
@@ -13075,9 +13660,13 @@ function SetBlight(_C: Context, L: lua_State): number {
  */
 function SetBlightRect(_C: Context, L: lua_State): number {
   const _whichPlayer = lua_touserdata(L, 1);
+  void(_whichPlayer);
+  _whichPlayer;
   _whichPlayer;
   const _r = lua_touserdata(L, 2);
+  void(_r);
   const _addBlight = lua_toboolean(L, 3);
+  void(_addBlight);
   console.warn('SetBlightRect was called but is not implemented :(');
   return 0;
 }
@@ -13087,12 +13676,15 @@ function SetBlightRect(_C: Context, L: lua_State): number {
  */
 function SetBlightPoint(_C: Context, L: lua_State): number {
   const _whichPlayer = lua_touserdata(L, 1);
+  void(_whichPlayer);
+  _whichPlayer;
   _whichPlayer;
   const _x = luaL_checknumber(L, 2);
   _x;
   const _y = luaL_checknumber(L, 3);
   _y;
   const _addBlight = lua_toboolean(L, 4);
+  void(_addBlight);
   console.warn('SetBlightPoint was called but is not implemented :(');
   return 0;
 }
@@ -13102,10 +13694,14 @@ function SetBlightPoint(_C: Context, L: lua_State): number {
  */
 function SetBlightLoc(_C: Context, L: lua_State): number {
   const _whichPlayer = lua_touserdata(L, 1);
+  void(_whichPlayer);
+  _whichPlayer;
   _whichPlayer;
   const _whichLocation = lua_touserdata(L, 2);
+  void(_whichLocation);
   const _radius = luaL_checknumber(L, 3);
   const _addBlight = lua_toboolean(L, 4);
+  void(_addBlight);
   console.warn('SetBlightLoc was called but is not implemented :(');
   return 0;
 }
@@ -13115,11 +13711,13 @@ function SetBlightLoc(_C: Context, L: lua_State): number {
  */
 function CreateBlightedGoldmine(_C: Context, L: lua_State): number {
   const _id = lua_touserdata(L, 1);
+  void(_id);
   const _x = luaL_checknumber(L, 2);
   _x;
   const _y = luaL_checknumber(L, 3);
   _y;
   const _face = luaL_checknumber(L, 4);
+  void(_face);
   console.warn('CreateBlightedGoldmine was called but is not implemented :(');
   lua_pushlightuserdata(L, { name: 'FAKE' });
   return 1;
@@ -13148,9 +13746,13 @@ function SetDoodadAnimation(_C: Context, L: lua_State): number {
   _y;
   const _radius = luaL_checknumber(L, 3);
   const _doodadID = luaL_checkinteger(L, 4);
+  void(_doodadID);
   const _nearestOnly = lua_toboolean(L, 5);
+  void(_nearestOnly);
   const _animName = luaL_checkstring(L, 6);
+  void(_animName);
   const _animRandom = lua_toboolean(L, 7);
+  void(_animRandom);
   console.warn('SetDoodadAnimation was called but is not implemented :(');
   return 0;
 }
@@ -13160,6 +13762,7 @@ function SetDoodadAnimation(_C: Context, L: lua_State): number {
  */
 function SetDoodadAnimationRect(_C: Context, L: lua_State): number {
   const _r = lua_touserdata(L, 1);
+  void(_r);
   const _doodadID = luaL_checkinteger(L, 2);
   _doodadID;
   const _animName = luaL_checkstring(L, 3);
@@ -13201,7 +13804,9 @@ function CommandAI(_C: Context, L: lua_State): number {
   const _num = lua_touserdata(L, 1);
   _num;
   const _command = luaL_checkinteger(L, 2);
+  void(_command);
   const _data = luaL_checkinteger(L, 3);
+  void(_data);
   console.warn('CommandAI was called but is not implemented :(');
   return 0;
 }
@@ -13211,7 +13816,9 @@ function CommandAI(_C: Context, L: lua_State): number {
  */
 function PauseCompAI(_C: Context, L: lua_State): number {
   const _p = lua_touserdata(L, 1);
+  void(_p);
   const _pause = lua_toboolean(L, 2);
+  void(_pause);
   console.warn('PauseCompAI was called but is not implemented :(');
   return 0;
 }
@@ -13232,6 +13839,7 @@ function GetAIDifficulty(_C: Context, L: lua_State): number {
  */
 function RemoveGuardPosition(_C: Context, L: lua_State): number {
   const _hUnit = lua_touserdata(L, 1);
+  void(_hUnit);
   console.warn('RemoveGuardPosition was called but is not implemented :(');
   return 0;
 }
@@ -13241,6 +13849,7 @@ function RemoveGuardPosition(_C: Context, L: lua_State): number {
  */
 function RecycleGuardPosition(_C: Context, L: lua_State): number {
   const _hUnit = lua_touserdata(L, 1);
+  void(_hUnit);
   console.warn('RecycleGuardPosition was called but is not implemented :(');
   return 0;
 }
@@ -13260,6 +13869,7 @@ function RemoveAllGuardPositions(_C: Context, L: lua_State): number {
  */
 function Cheat(_C: Context, L: lua_State): number {
   const _cheatStr = luaL_checkstring(L, 1);
+  void(_cheatStr);
   console.warn('Cheat was called but is not implemented :(');
   return 0;
 }
@@ -13289,6 +13899,7 @@ function IsNoDefeatCheat(_C: Context, L: lua_State): number {
  */
 function Preload(_C: Context, L: lua_State): number {
   const _filename = luaL_checkstring(L, 1);
+  _filename;
   console.warn('Preload was called but is not implemented :(');
   return 0;
 }
@@ -13298,6 +13909,7 @@ function Preload(_C: Context, L: lua_State): number {
  */
 function PreloadEnd(_C: Context, L: lua_State): number {
   const _timeout = luaL_checknumber(L, 1);
+  _timeout;
   console.warn('PreloadEnd was called but is not implemented :(');
   return 0;
 }
@@ -13352,6 +13964,7 @@ function PreloadGenStart(_C: Context, _L: lua_State): number {
  */
 function PreloadGenEnd(_C: Context, L: lua_State): number {
   const _filename = luaL_checkstring(L, 1);
+  _filename;
   console.warn('PreloadGenEnd was called but is not implemented :(');
   return 0;
 }
@@ -13361,6 +13974,7 @@ function PreloadGenEnd(_C: Context, L: lua_State): number {
  */
 function Preloader(_C: Context, L: lua_State): number {
   const _filename = luaL_checkstring(L, 1);
+  _filename;
   console.warn('Preloader was called but is not implemented :(');
   return 0;
 }
@@ -13370,6 +13984,7 @@ function Preloader(_C: Context, L: lua_State): number {
  */
 function AutomationTestStart(_C: Context, L: lua_State): number {
   const _testName = luaL_checkstring(L, 1);
+  _testName;
   console.warn('AutomationTestStart was called but is not implemented :(');
   return 0;
 }
@@ -13379,6 +13994,7 @@ function AutomationTestStart(_C: Context, L: lua_State): number {
  */
 function AutomationTestEnd(_C: Context, L: lua_State): number {
   const _testName = luaL_checkstring(L, 1);
+  _testName;
   console.warn('AutomationTestEnd was called but is not implemented :(');
   return 0;
 }
@@ -13428,7 +14044,10 @@ function BlzGetTriggerPlayerMouseButton(_C: Context, L: lua_State): number {
  */
 function BlzSetAbilityTooltip(_C: Context, L: lua_State): number {
   const _abilCode = luaL_checkinteger(L, 1);
+  _abilCode;
+  _abilCode;
   const _tooltip = luaL_checkstring(L, 2);
+  _tooltip;
   const _level = luaL_checkinteger(L, 3);
   _level;
   console.warn('BlzSetAbilityTooltip was called but is not implemented :(');
@@ -13440,7 +14059,10 @@ function BlzSetAbilityTooltip(_C: Context, L: lua_State): number {
  */
 function BlzSetAbilityActivatedTooltip(_C: Context, L: lua_State): number {
   const _abilCode = luaL_checkinteger(L, 1);
+  _abilCode;
+  _abilCode;
   const _tooltip = luaL_checkstring(L, 2);
+  _tooltip;
   const _level = luaL_checkinteger(L, 3);
   _level;
   console.warn('BlzSetAbilityActivatedTooltip was called but is not implemented :(');
@@ -13452,6 +14074,8 @@ function BlzSetAbilityActivatedTooltip(_C: Context, L: lua_State): number {
  */
 function BlzSetAbilityExtendedTooltip(_C: Context, L: lua_State): number {
   const _abilCode = luaL_checkinteger(L, 1);
+  _abilCode;
+  _abilCode;
   const _ExtendedTooltip = luaL_checkstring(L, 2);
   _ExtendedTooltip;
   const _level = luaL_checkinteger(L, 3);
@@ -13465,6 +14089,8 @@ function BlzSetAbilityExtendedTooltip(_C: Context, L: lua_State): number {
  */
 function BlzSetAbilityActivatedExtendedTooltip(_C: Context, L: lua_State): number {
   const _abilCode = luaL_checkinteger(L, 1);
+  _abilCode;
+  _abilCode;
   const _ExtendedTooltip = luaL_checkstring(L, 2);
   _ExtendedTooltip;
   const _level = luaL_checkinteger(L, 3);
@@ -13478,6 +14104,8 @@ function BlzSetAbilityActivatedExtendedTooltip(_C: Context, L: lua_State): numbe
  */
 function BlzSetAbilityResearchTooltip(_C: Context, L: lua_State): number {
   const _abilCode = luaL_checkinteger(L, 1);
+  _abilCode;
+  _abilCode;
   const _researchTooltip = luaL_checkstring(L, 2);
   _researchTooltip;
   const _level = luaL_checkinteger(L, 3);
@@ -13491,6 +14119,8 @@ function BlzSetAbilityResearchTooltip(_C: Context, L: lua_State): number {
  */
 function BlzSetAbilityResearchExtendedTooltip(_C: Context, L: lua_State): number {
   const _abilCode = luaL_checkinteger(L, 1);
+  _abilCode;
+  _abilCode;
   const _researchExtendedTooltip = luaL_checkstring(L, 2);
   _researchExtendedTooltip;
   const _level = luaL_checkinteger(L, 3);
@@ -13504,6 +14134,8 @@ function BlzSetAbilityResearchExtendedTooltip(_C: Context, L: lua_State): number
  */
 function BlzGetAbilityTooltip(_C: Context, L: lua_State): number {
   const _abilCode = luaL_checkinteger(L, 1);
+  _abilCode;
+  _abilCode;
   const _level = luaL_checkinteger(L, 2);
   _level;
   console.warn('BlzGetAbilityTooltip was called but is not implemented :(');
@@ -13516,6 +14148,8 @@ function BlzGetAbilityTooltip(_C: Context, L: lua_State): number {
  */
 function BlzGetAbilityActivatedTooltip(_C: Context, L: lua_State): number {
   const _abilCode = luaL_checkinteger(L, 1);
+  _abilCode;
+  _abilCode;
   const _level = luaL_checkinteger(L, 2);
   _level;
   console.warn('BlzGetAbilityActivatedTooltip was called but is not implemented :(');
@@ -13528,6 +14162,8 @@ function BlzGetAbilityActivatedTooltip(_C: Context, L: lua_State): number {
  */
 function BlzGetAbilityExtendedTooltip(_C: Context, L: lua_State): number {
   const _abilCode = luaL_checkinteger(L, 1);
+  _abilCode;
+  _abilCode;
   const _level = luaL_checkinteger(L, 2);
   _level;
   console.warn('BlzGetAbilityExtendedTooltip was called but is not implemented :(');
@@ -13540,6 +14176,8 @@ function BlzGetAbilityExtendedTooltip(_C: Context, L: lua_State): number {
  */
 function BlzGetAbilityActivatedExtendedTooltip(_C: Context, L: lua_State): number {
   const _abilCode = luaL_checkinteger(L, 1);
+  _abilCode;
+  _abilCode;
   const _level = luaL_checkinteger(L, 2);
   _level;
   console.warn('BlzGetAbilityActivatedExtendedTooltip was called but is not implemented :(');
@@ -13552,6 +14190,8 @@ function BlzGetAbilityActivatedExtendedTooltip(_C: Context, L: lua_State): numbe
  */
 function BlzGetAbilityResearchTooltip(_C: Context, L: lua_State): number {
   const _abilCode = luaL_checkinteger(L, 1);
+  _abilCode;
+  _abilCode;
   const _level = luaL_checkinteger(L, 2);
   _level;
   console.warn('BlzGetAbilityResearchTooltip was called but is not implemented :(');
@@ -13564,6 +14204,8 @@ function BlzGetAbilityResearchTooltip(_C: Context, L: lua_State): number {
  */
 function BlzGetAbilityResearchExtendedTooltip(_C: Context, L: lua_State): number {
   const _abilCode = luaL_checkinteger(L, 1);
+  _abilCode;
+  _abilCode;
   const _level = luaL_checkinteger(L, 2);
   _level;
   console.warn('BlzGetAbilityResearchExtendedTooltip was called but is not implemented :(');
@@ -13576,6 +14218,8 @@ function BlzGetAbilityResearchExtendedTooltip(_C: Context, L: lua_State): number
  */
 function BlzSetAbilityIcon(_C: Context, L: lua_State): number {
   const _abilCode = luaL_checkinteger(L, 1);
+  _abilCode;
+  _abilCode;
   const _iconPath = luaL_checkstring(L, 2);
   _iconPath;
   console.warn('BlzSetAbilityIcon was called but is not implemented :(');
@@ -13587,6 +14231,8 @@ function BlzSetAbilityIcon(_C: Context, L: lua_State): number {
  */
 function BlzGetAbilityIcon(_C: Context, L: lua_State): number {
   const _abilCode = luaL_checkinteger(L, 1);
+  _abilCode;
+  _abilCode;
   console.warn('BlzGetAbilityIcon was called but is not implemented :(');
   lua_pushstring(L, '');
   return 1;
@@ -13597,6 +14243,8 @@ function BlzGetAbilityIcon(_C: Context, L: lua_State): number {
  */
 function BlzSetAbilityActivatedIcon(_C: Context, L: lua_State): number {
   const _abilCode = luaL_checkinteger(L, 1);
+  _abilCode;
+  _abilCode;
   const _iconPath = luaL_checkstring(L, 2);
   _iconPath;
   console.warn('BlzSetAbilityActivatedIcon was called but is not implemented :(');
@@ -13608,6 +14256,8 @@ function BlzSetAbilityActivatedIcon(_C: Context, L: lua_State): number {
  */
 function BlzGetAbilityActivatedIcon(_C: Context, L: lua_State): number {
   const _abilCode = luaL_checkinteger(L, 1);
+  _abilCode;
+  _abilCode;
   console.warn('BlzGetAbilityActivatedIcon was called but is not implemented :(');
   lua_pushstring(L, '');
   return 1;
@@ -13618,6 +14268,8 @@ function BlzGetAbilityActivatedIcon(_C: Context, L: lua_State): number {
  */
 function BlzGetAbilityPosX(_C: Context, L: lua_State): number {
   const _abilCode = luaL_checkinteger(L, 1);
+  _abilCode;
+  _abilCode;
   console.warn('BlzGetAbilityPosX was called but is not implemented :(');
   lua_pushinteger(L, 0);
   return 1;
@@ -13628,6 +14280,8 @@ function BlzGetAbilityPosX(_C: Context, L: lua_State): number {
  */
 function BlzGetAbilityPosY(_C: Context, L: lua_State): number {
   const _abilCode = luaL_checkinteger(L, 1);
+  _abilCode;
+  _abilCode;
   console.warn('BlzGetAbilityPosY was called but is not implemented :(');
   lua_pushinteger(L, 0);
   return 1;
@@ -13638,6 +14292,8 @@ function BlzGetAbilityPosY(_C: Context, L: lua_State): number {
  */
 function BlzSetAbilityPosX(_C: Context, L: lua_State): number {
   const _abilCode = luaL_checkinteger(L, 1);
+  _abilCode;
+  _abilCode;
   const _x = luaL_checkinteger(L, 2);
   _x;
   console.warn('BlzSetAbilityPosX was called but is not implemented :(');
@@ -13649,6 +14305,8 @@ function BlzSetAbilityPosX(_C: Context, L: lua_State): number {
  */
 function BlzSetAbilityPosY(_C: Context, L: lua_State): number {
   const _abilCode = luaL_checkinteger(L, 1);
+  _abilCode;
+  _abilCode;
   const _y = luaL_checkinteger(L, 2);
   _y;
   console.warn('BlzSetAbilityPosY was called but is not implemented :(');
@@ -13660,6 +14318,8 @@ function BlzSetAbilityPosY(_C: Context, L: lua_State): number {
  */
 function BlzGetAbilityActivatedPosX(_C: Context, L: lua_State): number {
   const _abilCode = luaL_checkinteger(L, 1);
+  _abilCode;
+  _abilCode;
   console.warn('BlzGetAbilityActivatedPosX was called but is not implemented :(');
   lua_pushinteger(L, 0);
   return 1;
@@ -13670,6 +14330,8 @@ function BlzGetAbilityActivatedPosX(_C: Context, L: lua_State): number {
  */
 function BlzGetAbilityActivatedPosY(_C: Context, L: lua_State): number {
   const _abilCode = luaL_checkinteger(L, 1);
+  _abilCode;
+  _abilCode;
   console.warn('BlzGetAbilityActivatedPosY was called but is not implemented :(');
   lua_pushinteger(L, 0);
   return 1;
@@ -13680,6 +14342,8 @@ function BlzGetAbilityActivatedPosY(_C: Context, L: lua_State): number {
  */
 function BlzSetAbilityActivatedPosX(_C: Context, L: lua_State): number {
   const _abilCode = luaL_checkinteger(L, 1);
+  _abilCode;
+  _abilCode;
   const _x = luaL_checkinteger(L, 2);
   _x;
   console.warn('BlzSetAbilityActivatedPosX was called but is not implemented :(');
@@ -13691,6 +14355,8 @@ function BlzSetAbilityActivatedPosX(_C: Context, L: lua_State): number {
  */
 function BlzSetAbilityActivatedPosY(_C: Context, L: lua_State): number {
   const _abilCode = luaL_checkinteger(L, 1);
+  _abilCode;
+  _abilCode;
   const _y = luaL_checkinteger(L, 2);
   _y;
   console.warn('BlzSetAbilityActivatedPosY was called but is not implemented :(');
@@ -13702,6 +14368,8 @@ function BlzSetAbilityActivatedPosY(_C: Context, L: lua_State): number {
  */
 function BlzGetUnitMaxHP(_C: Context, L: lua_State): number {
   const _whichUnit = lua_touserdata(L, 1);
+  void(_whichUnit);
+  _whichUnit;
   _whichUnit;
   console.warn('BlzGetUnitMaxHP was called but is not implemented :(');
   lua_pushinteger(L, 0);
@@ -13713,6 +14381,8 @@ function BlzGetUnitMaxHP(_C: Context, L: lua_State): number {
  */
 function BlzSetUnitMaxHP(_C: Context, L: lua_State): number {
   const _whichUnit = lua_touserdata(L, 1);
+  void(_whichUnit);
+  _whichUnit;
   _whichUnit;
   const _hp = luaL_checkinteger(L, 2);
   _hp;
@@ -13725,6 +14395,8 @@ function BlzSetUnitMaxHP(_C: Context, L: lua_State): number {
  */
 function BlzGetUnitMaxMana(_C: Context, L: lua_State): number {
   const _whichUnit = lua_touserdata(L, 1);
+  void(_whichUnit);
+  _whichUnit;
   _whichUnit;
   console.warn('BlzGetUnitMaxMana was called but is not implemented :(');
   lua_pushinteger(L, 0);
@@ -13736,6 +14408,8 @@ function BlzGetUnitMaxMana(_C: Context, L: lua_State): number {
  */
 function BlzSetUnitMaxMana(_C: Context, L: lua_State): number {
   const _whichUnit = lua_touserdata(L, 1);
+  void(_whichUnit);
+  _whichUnit;
   _whichUnit;
   const _mana = luaL_checkinteger(L, 2);
   _mana;
@@ -13748,6 +14422,8 @@ function BlzSetUnitMaxMana(_C: Context, L: lua_State): number {
  */
 function BlzDeleteHeroAbility(_C: Context, L: lua_State): number {
   const _whichUnit = lua_touserdata(L, 1);
+  void(_whichUnit);
+  _whichUnit;
   _whichUnit;
   const _abilCode = luaL_checkinteger(L, 2);
   _abilCode;
@@ -13760,6 +14436,8 @@ function BlzDeleteHeroAbility(_C: Context, L: lua_State): number {
  */
 function BlzSetItemName(_C: Context, L: lua_State): number {
   const _whichItem = lua_touserdata(L, 1);
+  void(_whichItem);
+  _whichItem;
   _whichItem;
   const _name = luaL_checkstring(L, 2);
   _name;
@@ -13772,6 +14450,8 @@ function BlzSetItemName(_C: Context, L: lua_State): number {
  */
 function BlzSetItemDescription(_C: Context, L: lua_State): number {
   const _whichItem = lua_touserdata(L, 1);
+  void(_whichItem);
+  _whichItem;
   _whichItem;
   const _name = luaL_checkstring(L, 2);
   _name;
@@ -13784,6 +14464,8 @@ function BlzSetItemDescription(_C: Context, L: lua_State): number {
  */
 function BlzGetItemDescription(_C: Context, L: lua_State): number {
   const _whichItem = lua_touserdata(L, 1);
+  void(_whichItem);
+  _whichItem;
   _whichItem;
   console.warn('BlzGetItemDescription was called but is not implemented :(');
   lua_pushstring(L, '');
@@ -13795,6 +14477,8 @@ function BlzGetItemDescription(_C: Context, L: lua_State): number {
  */
 function BlzSetItemTooltip(_C: Context, L: lua_State): number {
   const _whichItem = lua_touserdata(L, 1);
+  void(_whichItem);
+  _whichItem;
   _whichItem;
   const _name = luaL_checkstring(L, 2);
   _name;
@@ -13807,6 +14491,8 @@ function BlzSetItemTooltip(_C: Context, L: lua_State): number {
  */
 function BlzGetItemTooltip(_C: Context, L: lua_State): number {
   const _whichItem = lua_touserdata(L, 1);
+  void(_whichItem);
+  _whichItem;
   _whichItem;
   console.warn('BlzGetItemTooltip was called but is not implemented :(');
   lua_pushstring(L, '');
@@ -13818,6 +14504,8 @@ function BlzGetItemTooltip(_C: Context, L: lua_State): number {
  */
 function BlzSetItemExtendedTooltip(_C: Context, L: lua_State): number {
   const _whichItem = lua_touserdata(L, 1);
+  void(_whichItem);
+  _whichItem;
   _whichItem;
   const _name = luaL_checkstring(L, 2);
   _name;
@@ -13830,6 +14518,8 @@ function BlzSetItemExtendedTooltip(_C: Context, L: lua_State): number {
  */
 function BlzGetItemExtendedTooltip(_C: Context, L: lua_State): number {
   const _whichItem = lua_touserdata(L, 1);
+  void(_whichItem);
+  _whichItem;
   _whichItem;
   console.warn('BlzGetItemExtendedTooltip was called but is not implemented :(');
   lua_pushstring(L, '');
@@ -13841,6 +14531,8 @@ function BlzGetItemExtendedTooltip(_C: Context, L: lua_State): number {
  */
 function BlzSetItemIconPath(_C: Context, L: lua_State): number {
   const _whichItem = lua_touserdata(L, 1);
+  void(_whichItem);
+  _whichItem;
   _whichItem;
   const _name = luaL_checkstring(L, 2);
   _name;
@@ -13853,6 +14545,8 @@ function BlzSetItemIconPath(_C: Context, L: lua_State): number {
  */
 function BlzGetItemIconPath(_C: Context, L: lua_State): number {
   const _whichItem = lua_touserdata(L, 1);
+  void(_whichItem);
+  _whichItem;
   _whichItem;
   console.warn('BlzGetItemIconPath was called but is not implemented :(');
   lua_pushstring(L, '');
@@ -13864,6 +14558,8 @@ function BlzGetItemIconPath(_C: Context, L: lua_State): number {
  */
 function BlzSetUnitName(_C: Context, L: lua_State): number {
   const _whichUnit = lua_touserdata(L, 1);
+  void(_whichUnit);
+  _whichUnit;
   _whichUnit;
   const _name = luaL_checkstring(L, 2);
   _name;
@@ -13876,6 +14572,8 @@ function BlzSetUnitName(_C: Context, L: lua_State): number {
  */
 function BlzSetHeroProperName(_C: Context, L: lua_State): number {
   const _whichUnit = lua_touserdata(L, 1);
+  void(_whichUnit);
+  _whichUnit;
   _whichUnit;
   const _name = luaL_checkstring(L, 2);
   _name;
@@ -13888,6 +14586,8 @@ function BlzSetHeroProperName(_C: Context, L: lua_State): number {
  */
 function BlzGetUnitBaseDamage(_C: Context, L: lua_State): number {
   const _whichUnit = lua_touserdata(L, 1);
+  void(_whichUnit);
+  _whichUnit;
   _whichUnit;
   const _weaponIndex = luaL_checkinteger(L, 2);
   _weaponIndex;
@@ -13901,6 +14601,8 @@ function BlzGetUnitBaseDamage(_C: Context, L: lua_State): number {
  */
 function BlzSetUnitBaseDamage(_C: Context, L: lua_State): number {
   const _whichUnit = lua_touserdata(L, 1);
+  void(_whichUnit);
+  _whichUnit;
   _whichUnit;
   const _baseDamage = luaL_checkinteger(L, 2);
   _baseDamage;
@@ -13915,6 +14617,8 @@ function BlzSetUnitBaseDamage(_C: Context, L: lua_State): number {
  */
 function BlzGetUnitDiceNumber(_C: Context, L: lua_State): number {
   const _whichUnit = lua_touserdata(L, 1);
+  void(_whichUnit);
+  _whichUnit;
   _whichUnit;
   const _weaponIndex = luaL_checkinteger(L, 2);
   _weaponIndex;
@@ -13928,6 +14632,8 @@ function BlzGetUnitDiceNumber(_C: Context, L: lua_State): number {
  */
 function BlzSetUnitDiceNumber(_C: Context, L: lua_State): number {
   const _whichUnit = lua_touserdata(L, 1);
+  void(_whichUnit);
+  _whichUnit;
   _whichUnit;
   const _diceNumber = luaL_checkinteger(L, 2);
   _diceNumber;
@@ -13942,6 +14648,8 @@ function BlzSetUnitDiceNumber(_C: Context, L: lua_State): number {
  */
 function BlzGetUnitDiceSides(_C: Context, L: lua_State): number {
   const _whichUnit = lua_touserdata(L, 1);
+  void(_whichUnit);
+  _whichUnit;
   _whichUnit;
   const _weaponIndex = luaL_checkinteger(L, 2);
   _weaponIndex;
@@ -13955,6 +14663,8 @@ function BlzGetUnitDiceSides(_C: Context, L: lua_State): number {
  */
 function BlzSetUnitDiceSides(_C: Context, L: lua_State): number {
   const _whichUnit = lua_touserdata(L, 1);
+  void(_whichUnit);
+  _whichUnit;
   _whichUnit;
   const _diceSides = luaL_checkinteger(L, 2);
   _diceSides;
@@ -13969,6 +14679,8 @@ function BlzSetUnitDiceSides(_C: Context, L: lua_State): number {
  */
 function BlzGetUnitAttackCooldown(_C: Context, L: lua_State): number {
   const _whichUnit = lua_touserdata(L, 1);
+  void(_whichUnit);
+  _whichUnit;
   _whichUnit;
   const _weaponIndex = luaL_checkinteger(L, 2);
   _weaponIndex;
@@ -13982,6 +14694,8 @@ function BlzGetUnitAttackCooldown(_C: Context, L: lua_State): number {
  */
 function BlzSetUnitAttackCooldown(_C: Context, L: lua_State): number {
   const _whichUnit = lua_touserdata(L, 1);
+  void(_whichUnit);
+  _whichUnit;
   _whichUnit;
   const _cooldown = luaL_checknumber(L, 2);
   _cooldown;
@@ -14233,6 +14947,8 @@ function BlzGetLocalSpecialEffectZ(_C: Context, L: lua_State): number {
  */
 function BlzGetUnitArmor(_C: Context, L: lua_State): number {
   const _whichUnit = lua_touserdata(L, 1);
+  void(_whichUnit);
+  _whichUnit;
   _whichUnit;
   console.warn('BlzGetUnitArmor was called but is not implemented :(');
   lua_pushnumber(L, 0);
@@ -14244,6 +14960,8 @@ function BlzGetUnitArmor(_C: Context, L: lua_State): number {
  */
 function BlzSetUnitArmor(_C: Context, L: lua_State): number {
   const _whichUnit = lua_touserdata(L, 1);
+  void(_whichUnit);
+  _whichUnit;
   _whichUnit;
   const _armorAmount = luaL_checknumber(L, 2);
   _armorAmount;
@@ -14256,6 +14974,8 @@ function BlzSetUnitArmor(_C: Context, L: lua_State): number {
  */
 function BlzUnitHideAbility(_C: Context, L: lua_State): number {
   const _whichUnit = lua_touserdata(L, 1);
+  void(_whichUnit);
+  _whichUnit;
   _whichUnit;
   const _abilId = luaL_checkinteger(L, 2);
   _abilId;
@@ -14270,6 +14990,8 @@ function BlzUnitHideAbility(_C: Context, L: lua_State): number {
  */
 function BlzUnitDisableAbility(_C: Context, L: lua_State): number {
   const _whichUnit = lua_touserdata(L, 1);
+  void(_whichUnit);
+  _whichUnit;
   _whichUnit;
   const _abilId = luaL_checkinteger(L, 2);
   _abilId;
@@ -14286,6 +15008,8 @@ function BlzUnitDisableAbility(_C: Context, L: lua_State): number {
  */
 function BlzUnitCancelTimedLife(_C: Context, L: lua_State): number {
   const _whichUnit = lua_touserdata(L, 1);
+  void(_whichUnit);
+  _whichUnit;
   _whichUnit;
   console.warn('BlzUnitCancelTimedLife was called but is not implemented :(');
   return 0;
@@ -14296,6 +15020,8 @@ function BlzUnitCancelTimedLife(_C: Context, L: lua_State): number {
  */
 function BlzIsUnitSelectable(_C: Context, L: lua_State): number {
   const _whichUnit = lua_touserdata(L, 1);
+  void(_whichUnit);
+  _whichUnit;
   _whichUnit;
   console.warn('BlzIsUnitSelectable was called but is not implemented :(');
   lua_pushboolean(L, false);
@@ -14307,6 +15033,8 @@ function BlzIsUnitSelectable(_C: Context, L: lua_State): number {
  */
 function BlzIsUnitInvulnerable(_C: Context, L: lua_State): number {
   const _whichUnit = lua_touserdata(L, 1);
+  void(_whichUnit);
+  _whichUnit;
   _whichUnit;
   console.warn('BlzIsUnitInvulnerable was called but is not implemented :(');
   lua_pushboolean(L, false);
@@ -14318,6 +15046,8 @@ function BlzIsUnitInvulnerable(_C: Context, L: lua_State): number {
  */
 function BlzUnitInterruptAttack(_C: Context, L: lua_State): number {
   const _whichUnit = lua_touserdata(L, 1);
+  void(_whichUnit);
+  _whichUnit;
   _whichUnit;
   console.warn('BlzUnitInterruptAttack was called but is not implemented :(');
   return 0;
@@ -14328,6 +15058,8 @@ function BlzUnitInterruptAttack(_C: Context, L: lua_State): number {
  */
 function BlzGetUnitCollisionSize(_C: Context, L: lua_State): number {
   const _whichUnit = lua_touserdata(L, 1);
+  void(_whichUnit);
+  _whichUnit;
   _whichUnit;
   console.warn('BlzGetUnitCollisionSize was called but is not implemented :(');
   lua_pushnumber(L, 0);
@@ -14339,6 +15071,7 @@ function BlzGetUnitCollisionSize(_C: Context, L: lua_State): number {
  */
 function BlzGetAbilityManaCost(_C: Context, L: lua_State): number {
   const _abilId = luaL_checkinteger(L, 1);
+  _abilId;
   const _level = luaL_checkinteger(L, 2);
   _level;
   console.warn('BlzGetAbilityManaCost was called but is not implemented :(');
@@ -14351,6 +15084,7 @@ function BlzGetAbilityManaCost(_C: Context, L: lua_State): number {
  */
 function BlzGetAbilityCooldown(_C: Context, L: lua_State): number {
   const _abilId = luaL_checkinteger(L, 1);
+  _abilId;
   const _level = luaL_checkinteger(L, 2);
   _level;
   console.warn('BlzGetAbilityCooldown was called but is not implemented :(');
@@ -14363,6 +15097,8 @@ function BlzGetAbilityCooldown(_C: Context, L: lua_State): number {
  */
 function BlzSetUnitAbilityCooldown(_C: Context, L: lua_State): number {
   const _whichUnit = lua_touserdata(L, 1);
+  void(_whichUnit);
+  _whichUnit;
   _whichUnit;
   const _abilId = luaL_checkinteger(L, 2);
   _abilId;
@@ -14379,6 +15115,8 @@ function BlzSetUnitAbilityCooldown(_C: Context, L: lua_State): number {
  */
 function BlzGetUnitAbilityCooldown(_C: Context, L: lua_State): number {
   const _whichUnit = lua_touserdata(L, 1);
+  void(_whichUnit);
+  _whichUnit;
   _whichUnit;
   const _abilId = luaL_checkinteger(L, 2);
   _abilId;
@@ -14394,6 +15132,8 @@ function BlzGetUnitAbilityCooldown(_C: Context, L: lua_State): number {
  */
 function BlzGetUnitAbilityCooldownRemaining(_C: Context, L: lua_State): number {
   const _whichUnit = lua_touserdata(L, 1);
+  void(_whichUnit);
+  _whichUnit;
   _whichUnit;
   const _abilId = luaL_checkinteger(L, 2);
   _abilId;
@@ -14407,6 +15147,8 @@ function BlzGetUnitAbilityCooldownRemaining(_C: Context, L: lua_State): number {
  */
 function BlzEndUnitAbilityCooldown(_C: Context, L: lua_State): number {
   const _whichUnit = lua_touserdata(L, 1);
+  void(_whichUnit);
+  _whichUnit;
   _whichUnit;
   const _abilCode = luaL_checkinteger(L, 2);
   _abilCode;
@@ -14419,6 +15161,8 @@ function BlzEndUnitAbilityCooldown(_C: Context, L: lua_State): number {
  */
 function BlzGetUnitAbilityManaCost(_C: Context, L: lua_State): number {
   const _whichUnit = lua_touserdata(L, 1);
+  void(_whichUnit);
+  _whichUnit;
   _whichUnit;
   const _abilId = luaL_checkinteger(L, 2);
   _abilId;
@@ -14434,6 +15178,8 @@ function BlzGetUnitAbilityManaCost(_C: Context, L: lua_State): number {
  */
 function BlzSetUnitAbilityManaCost(_C: Context, L: lua_State): number {
   const _whichUnit = lua_touserdata(L, 1);
+  void(_whichUnit);
+  _whichUnit;
   _whichUnit;
   const _abilId = luaL_checkinteger(L, 2);
   _abilId;
@@ -14450,6 +15196,8 @@ function BlzSetUnitAbilityManaCost(_C: Context, L: lua_State): number {
  */
 function BlzGetLocalUnitZ(_C: Context, L: lua_State): number {
   const _whichUnit = lua_touserdata(L, 1);
+  void(_whichUnit);
+  _whichUnit;
   _whichUnit;
   console.warn('BlzGetLocalUnitZ was called but is not implemented :(');
   lua_pushnumber(L, 0);
@@ -14461,6 +15209,8 @@ function BlzGetLocalUnitZ(_C: Context, L: lua_State): number {
  */
 function BlzDecPlayerTechResearched(_C: Context, L: lua_State): number {
   const _whichPlayer = lua_touserdata(L, 1);
+  void(_whichPlayer);
+  _whichPlayer;
   _whichPlayer;
   const _techid = luaL_checkinteger(L, 2);
   _techid;
