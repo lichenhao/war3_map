@@ -22,6 +22,7 @@ import War3MapViewer from './viewer.js';
 import War3MapDoo from '../../../parsers/w3x/doo/file.js';
 import War3MapUnitsDoo from '../../../parsers/w3x/unitsdoo/file.js';
 import { Resource } from '../../resource.js';
+import { AABB, Sphere, CollisionBoxType } from '../../../common/physics.js';
 
 const normalHeap1 = vec3.create();
 const normalHeap2 = vec3.create();
@@ -69,7 +70,7 @@ export default class War3MapViewerMap {
   heightMap: WebGLTexture | null = null;
   waterHeightMap: WebGLTexture | null = null;
   cliffHeightMap: WebGLTexture | null = null;
-
+  
   constructor(viewer: War3MapViewer, buffer: ArrayBuffer | Uint8Array) {
     this.viewer = viewer;
     this.worldScene = viewer.addScene();
@@ -511,7 +512,11 @@ export default class War3MapViewerMap {
 
             promise.then((model) => {
               if (model) {
-                this.doodads.push(new Doodad(this, model as MdxModel, row, doodad));
+                const doodadInstance = new Doodad(this, model as MdxModel, row, doodad);
+                this.doodads.push(doodadInstance);
+                
+                // 为装饰物添加碰撞体
+                this.addCollisionBoxForDoodad(doodadInstance, doodad);
               }
             });
           } else {
@@ -608,7 +613,11 @@ export default class War3MapViewerMap {
           this.load(path)
             .then((model) => {
               if (model) {
-                this.units.push(new Unit(this, model as MdxModel, row, unit));
+                const unitInstance = new Unit(this, model as MdxModel, row, unit);
+                this.units.push(unitInstance);
+                
+                // 为单位添加碰撞体
+                this.addCollisionBoxForUnit(unitInstance, unit);
               }
             });
         } else {
@@ -680,7 +689,7 @@ export default class War3MapViewerMap {
 
       webgl.useShader(shader);
 
-      gl.uniformMatrix4fv(uniforms['u_VP'], false, this.worldScene.camera.viewProjectionMatrix);
+      gl.uniformMatrix4fv(uniforms['u_VP'], false, this.worldScene.camera.viewProjectionMatrix as unknown as number[]);
       gl.uniform2fv(uniforms['u_offset'], this.centerOffset);
       gl.uniform2f(uniforms['u_size'], this.columns, this.rows);
       gl.uniform1i(uniforms['u_heightMap'], 15);
@@ -757,7 +766,7 @@ export default class War3MapViewerMap {
 
       webgl.useShader(shader);
 
-      gl.uniformMatrix4fv(uniforms['u_VP'], false, this.worldScene.camera.viewProjectionMatrix);
+      gl.uniformMatrix4fv(uniforms['u_VP'], false, this.worldScene.camera.viewProjectionMatrix as unknown as number[]);
       gl.uniform2fv(uniforms['u_offset'], this.centerOffset);
       gl.uniform2f(uniforms['u_size'], this.columns, this.rows);
       gl.uniform1i(uniforms['u_heightMap'], 0);
@@ -1027,6 +1036,42 @@ export default class War3MapViewerMap {
     }
 
     return out;
+  }
+  
+  /**
+   * 为装饰物添加碰撞体
+   */
+  addCollisionBoxForDoodad(doodad: any, doodadData: any): void {
+    // 从装饰物数据中获取碰撞信息
+    // 使用装饰物的位置和默认大小创建AABB碰撞盒
+    const location = doodadData.location;
+    const height = doodadData.z;
+    
+    // 创建一个简单的AABB碰撞盒
+    const center = vec3.fromValues(location[0], location[1], height);
+    const size = vec3.fromValues(64, 64, 128); // 默认大小
+    
+    const collisionBox = new AABB(center, size, `doodad_${doodadData.id}_${Date.now()}`);
+    
+    // 添加到物理世界
+    this.viewer.addCollisionBox(collisionBox);
+  }
+  
+  /**
+   * 为单位添加碰撞体
+   */
+  addCollisionBoxForUnit(unit: any, unitData: any): void {
+    // 从单位数据中获取碰撞信息
+    const location = unitData.location;
+    
+    // 创建一个简单的AABB碰撞盒
+    const center = vec3.fromValues(location[0], location[1], location[2]);
+    const size = vec3.fromValues(48, 48, 96); // 默认单位大小
+    
+    const collisionBox = new AABB(center, size, `unit_${unitData.id}_${Date.now()}`);
+    
+    // 添加到物理世界
+    this.viewer.addCollisionBox(collisionBox);
   }
 }
 

@@ -1,6 +1,6 @@
 import type { FetchDataTypeName } from '../../../common/fetchdatatype.js';
 import { MappedData } from '../../../utils/mappeddata.js';
-import ModelViewer from '../../viewer.js';
+import ModelViewer, { type Handler } from '../../viewer.js';
 import Shader from '../../gl/shader.js';
 import type { PathSolver } from '../../handlerresource.js';
 import mdxHandler from '../mdx/handler.js';
@@ -15,6 +15,9 @@ import cliffsVert from './shaders/cliffs.vert.js';
 import cliffsFrag from './shaders/cliffs.frag.js';
 import War3MapViewerMap from './map.js';
 import GenericResource from '../../genericresource.js';
+import { PhysicsSystem, CollisionBoxType } from '../../../common/physics.js';
+import DebugRenderer from '../../debugrenderer.js';
+import { vec3 } from 'gl-matrix';
 
 export default class War3MapViewer extends ModelViewer {
   wc3PathSolver: PathSolver;
@@ -32,6 +35,9 @@ export default class War3MapViewer extends ModelViewer {
   unitMetaData = new MappedData();
   loadedBaseFiles = false;
   map: War3MapViewerMap | null = null;
+  physicsSystem = PhysicsSystem.getInstance();
+  debugRenderer: DebugRenderer;
+  showCollisionBoxes = false;
 
   constructor(canvas: HTMLCanvasElement, wc3PathSolver: PathSolver, isReforged: boolean) {
     super(canvas);
@@ -50,10 +56,10 @@ export default class War3MapViewer extends ModelViewer {
 
     this.on('error', (e) => console.log(e));
 
-    this.addHandler(mdxHandler as any, wc3PathSolver, isReforged);
-    this.addHandler(blpHandler as any);
-    this.addHandler(tgaHandler as any);
-    this.addHandler(ddsHandler as any);
+    this.addHandler(mdxHandler as Handler, wc3PathSolver, isReforged);
+    this.addHandler(blpHandler as Handler);
+    this.addHandler(tgaHandler as Handler);
+    this.addHandler(ddsHandler as Handler);
 
     this.wc3PathSolver = wc3PathSolver;
     this.isReforged = isReforged;
@@ -62,6 +68,7 @@ export default class War3MapViewer extends ModelViewer {
     this.waterShader = this.webgl.createShader(waterVert, waterFrag);
     this.cliffShader = this.webgl.createShader(cliffsVert, cliffsFrag);
 
+    this.debugRenderer = new DebugRenderer(this);
     this.loadBaseFiles();
   }
 
@@ -151,6 +158,9 @@ export default class War3MapViewer extends ModelViewer {
       super.update();
 
       this.map.update();
+      
+      // 更新物理系统
+      this.physicsSystem.getWorld().update();
     }
   }
 
@@ -160,6 +170,77 @@ export default class War3MapViewer extends ModelViewer {
   override render(): void {
     if (this.map) {
       this.map.render();
+      
+      // 渲染碰撞盒（如果启用）
+      if (this.showCollisionBoxes) {
+        this.renderCollisionBoxes();
+      }
     }
+  }
+  
+  /**
+   * 渲染碰撞盒
+   */
+  renderCollisionBoxes(): void {
+    const gl = this.gl;
+    const collisionBoxes = this.physicsSystem.getWorld().getAllCollisionBoxes();
+    
+    // 保存当前状态
+    const currentDepthTest = gl.getParameter(gl.DEPTH_TEST);
+    
+    // 启用深度测试
+    gl.enable(gl.DEPTH_TEST);
+    
+    // 使用当前场景的视图投影矩阵
+    const camera = this.scenes[0]?.camera;
+    if (camera && collisionBoxes.length > 0) {
+      const mvpMatrix = camera.viewProjectionMatrix;
+      
+      for (const collisionBox of collisionBoxes) {
+        if (collisionBox.enabled) {
+          if (collisionBox.type === CollisionBoxType.AABB) {
+            this.debugRenderer.renderAABB(
+              collisionBox.center,
+              collisionBox.size,
+              vec3.fromValues(1, 1, 1), // 白色
+              mvpMatrix
+            );
+          } else if (collisionBox.type === CollisionBoxType.SPHERE) {
+            this.debugRenderer.renderSphere(
+              collisionBox.center,
+              collisionBox.radius || 1,
+              vec3.fromValues(1, 1, 1), // 白色
+              mvpMatrix
+            );
+          }
+        }
+      }
+    }
+    
+    // 恢复原来的状态
+    if (!currentDepthTest) {
+      gl.disable(gl.DEPTH_TEST);
+    }
+  }
+  
+  /**
+   * 启用/禁用碰撞盒可视化
+   */
+  toggleCollisionBoxVisualization(): void {
+    this.showCollisionBoxes = !this.showCollisionBoxes;
+  }
+  
+  /**
+   * 添加碰撞体到物理世界
+   */
+  addCollisionBox(collisionBox: any): void {
+    this.physicsSystem.getWorld().addCollisionBox(collisionBox);
+  }
+  
+  /**
+   * 移除碰撞体
+   */
+  removeCollisionBox(id: string): void {
+    this.physicsSystem.getWorld().removeCollisionBox(id);
   }
 }
