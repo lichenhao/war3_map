@@ -1049,7 +1049,20 @@ export default class War3MapViewerMap {
     
     // 创建一个简单的AABB碰撞盒
     const center = vec3.fromValues(location[0], location[1], height);
-    const size = vec3.fromValues(64, 64, 128); // 默认大小
+    
+    // 从doodad数据中获取尺寸信息，如果没有则使用默认值
+    let width = 64;
+    let depth = 64;
+    let heightSize = 128;
+    
+    // 尝试从doodad行数据获取尺寸信息
+    if (doodad.row) {
+      width = doodad.row.number('radius') || 64;
+      depth = doodad.row.number('radius') || 64;
+      heightSize = doodad.row.number('maxScale') ? doodad.row.number('maxScale') * 100 : 128;
+    }
+    
+    const size = vec3.fromValues(width, depth, heightSize);
     
     const collisionBox = new AABB(center, size, `doodad_${doodadData.id}_${Date.now()}_${Math.random().toString(36).substr(2, 5)}`);
     
@@ -1066,7 +1079,20 @@ export default class War3MapViewerMap {
     
     // 创建一个简单的AABB碰撞盒
     const center = vec3.fromValues(location[0], location[1], location[2]);
-    const size = vec3.fromValues(48, 48, 96); // 默认单位大小
+    
+    // 从unit数据中获取尺寸信息，如果没有则使用默认值
+    let width = 48;
+    let depth = 48;
+    let height = 96;
+    
+    // 尝试从unit行数据获取尺寸信息
+    if (unit.row) {
+      width = unit.row.number('collisionSize') || 48;
+      depth = unit.row.number('collisionSize') || 48;
+      height = unit.row.number('height') || 96;
+    }
+    
+    const size = vec3.fromValues(width, depth, height);
     
     const collisionBox = new AABB(center, size, `unit_${unitData.id}_${Date.now()}_${Math.random().toString(36).substr(2, 5)}`);
     

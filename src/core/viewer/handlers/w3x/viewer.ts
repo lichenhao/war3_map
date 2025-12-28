@@ -371,4 +371,14 @@ export default class War3MapViewer extends ModelViewer {
   getSelectedDoodads(): any[] {
     return Array.from(this.selectedDoodads);
   }
+  
+  /**
+   * 更新碰撞盒位置
+   */
+  updateCollisionBoxPosition(collisionBoxId: string, newPosition: vec3): void {
+    const collisionBox = this.physicsSystem.getWorld().getCollisionBox(collisionBoxId);
+    if (collisionBox) {
+      vec3.copy(collisionBox.center, newPosition);
+    }
+  }
 }
