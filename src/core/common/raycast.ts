@@ -1,6 +1,6 @@
 import { vec3, mat4, mat3 } from 'gl-matrix';
 import type Camera from '../../core/viewer/camera.js';
-import type { ICollisionBox, AABB, CollisionBoxType } from './physics.js';
+import { ICollisionBox, AABB, CollisionBoxType } from './physics.js';
 
 /**
  * 射线类

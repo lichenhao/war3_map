@@ -168,6 +168,9 @@ export default class War3MapViewer extends ModelViewer {
       
       // 更新物理系统
       this.physicsSystem.getWorld().update();
+      
+      // 同步碰撞体位置
+      this.syncCollisionBoxesWithObjects();
     }
   }
 
@@ -379,6 +382,35 @@ export default class War3MapViewer extends ModelViewer {
     const collisionBox = this.physicsSystem.getWorld().getCollisionBox(collisionBoxId);
     if (collisionBox) {
       vec3.copy(collisionBox.center, newPosition);
+    }
+  }
+  
+  /**
+   * 同步碰撞体位置
+   */
+  syncCollisionBoxesWithObjects(): void {
+    // 更新所有单位的碰撞体位置
+    for (const unit of this.map?.units || []) {
+      if (unit.instance && unit.instance.worldLocation) {
+        // 遍历所有碰撞体，查找与该单位关联的碰撞体
+        for (const [collisionBoxId, mappedObject] of this.collisionBoxToObjectMap.entries()) {
+          if (mappedObject.type === 'unit' && mappedObject.object === unit) {
+            this.updateCollisionBoxPosition(collisionBoxId, unit.instance.worldLocation as vec3);
+          }
+        }
+      }
+    }
+    
+    // 更新所有装饰物的碰撞体位置
+    for (const doodad of this.map?.doodads || []) {
+      if (doodad.instance && doodad.instance.worldLocation) {
+        // 遍历所有碰撞体，查找与该装饰物关联的碰撞体
+        for (const [collisionBoxId, mappedObject] of this.collisionBoxToObjectMap.entries()) {
+          if (mappedObject.type === 'doodad' && mappedObject.object === doodad) {
+            this.updateCollisionBoxPosition(collisionBoxId, doodad.instance.worldLocation as vec3);
+          }
+        }
+      }
     }
   }
 }
