@@ -44,6 +44,25 @@ export default function App() {
             console.log('碰撞盒可视化:', engine.showCollisionBoxes ? '开启' : '关闭');
           }
         });
+        
+        // 添加鼠标点击事件监听器以选择单位
+        cvs.current.addEventListener('click', (event) => {
+          const rect = cvs.current!.getBoundingClientRect();
+          const x = event.clientX - rect.left;
+          const y = event.clientY - rect.top;
+          
+          engine.selectAtScreenPoint(x, y);
+          
+          // 输出选中信息
+          const selectedUnits = engine.getSelectedUnits();
+          const selectedDoodads = engine.getSelectedDoodads();
+          
+          if (selectedUnits.length > 0 || selectedDoodads.length > 0) {
+            console.log(`选中了 ${selectedUnits.length} 个单位, ${selectedDoodads.length} 个装饰物`);
+          } else {
+            console.log('没有选中任何对象');
+          }
+        });
       });
 
       reader.readAsArrayBuffer(file || new Blob());

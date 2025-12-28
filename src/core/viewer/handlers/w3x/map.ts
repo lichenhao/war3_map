@@ -1051,10 +1051,10 @@ export default class War3MapViewerMap {
     const center = vec3.fromValues(location[0], location[1], height);
     const size = vec3.fromValues(64, 64, 128); // 默认大小
     
-    const collisionBox = new AABB(center, size, `doodad_${doodadData.id}_${Date.now()}`);
+    const collisionBox = new AABB(center, size, `doodad_${doodadData.id}_${Date.now()}_${Math.random().toString(36).substr(2, 5)}`);
     
     // 添加到物理世界
-    this.viewer.addCollisionBox(collisionBox);
+    this.viewer.addCollisionBox(collisionBox, 'doodad', doodad);
   }
   
   /**
@@ -1068,10 +1068,10 @@ export default class War3MapViewerMap {
     const center = vec3.fromValues(location[0], location[1], location[2]);
     const size = vec3.fromValues(48, 48, 96); // 默认单位大小
     
-    const collisionBox = new AABB(center, size, `unit_${unitData.id}_${Date.now()}`);
+    const collisionBox = new AABB(center, size, `unit_${unitData.id}_${Date.now()}_${Math.random().toString(36).substr(2, 5)}`);
     
     // 添加到物理世界
-    this.viewer.addCollisionBox(collisionBox);
+    this.viewer.addCollisionBox(collisionBox, 'unit', unit);
   }
 }
 

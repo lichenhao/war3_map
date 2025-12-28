@@ -18,6 +18,7 @@ import GenericResource from '../../genericresource.js';
 import { PhysicsSystem, CollisionBoxType } from '../../../common/physics.js';
 import DebugRenderer from '../../debugrenderer.js';
 import { vec3 } from 'gl-matrix';
+import { screenPointToRay, raycastCollision, Ray } from '../../../common/raycast.js';
 
 export default class War3MapViewer extends ModelViewer {
   wc3PathSolver: PathSolver;
@@ -38,6 +39,12 @@ export default class War3MapViewer extends ModelViewer {
   physicsSystem = PhysicsSystem.getInstance();
   debugRenderer: DebugRenderer;
   showCollisionBoxes = false;
+  
+  // 选择系统相关
+  selectedUnits: Set<any> = new Set();
+  selectedDoodads: Set<any> = new Set();
+  enableSelection = true;
+  collisionBoxToObjectMap = new Map<string, { type: 'unit' | 'doodad', object: any }>();
 
   constructor(canvas: HTMLCanvasElement, wc3PathSolver: PathSolver, isReforged: boolean) {
     super(canvas);
@@ -233,8 +240,13 @@ export default class War3MapViewer extends ModelViewer {
   /**
    * 添加碰撞体到物理世界
    */
-  addCollisionBox(collisionBox: any): void {
+  addCollisionBox(collisionBox: any, type: 'unit' | 'doodad' | null = null, object: any = null): void {
     this.physicsSystem.getWorld().addCollisionBox(collisionBox);
+    
+    // 如果提供了类型和对象，建立映射关系
+    if (type && object) {
+      this.collisionBoxToObjectMap.set(collisionBox.id, { type, object });
+    }
   }
   
   /**
@@ -242,5 +254,121 @@ export default class War3MapViewer extends ModelViewer {
    */
   removeCollisionBox(id: string): void {
     this.physicsSystem.getWorld().removeCollisionBox(id);
+  }
+  
+  /**
+   * 通过屏幕坐标选择单位或装饰物
+   */
+  selectAtScreenPoint(screenX: number, screenY: number): void {
+    if (!this.enableSelection || !this.map) return;
+    
+    // 清除当前选择
+    this.clearSelection();
+    
+    // 从屏幕坐标生成射线
+    const camera = this.scenes[0]?.camera;
+    if (!camera) return;
+    
+    const ray = screenPointToRay(screenX, screenY, this.canvas, camera);
+    
+    // 检查与所有碰撞体的交集
+    const collisionBoxes = this.physicsSystem.getWorld().getAllCollisionBoxes();
+    const hitResults: Array<{collisionBox: any, distance: number}> = [];
+    
+    for (const collisionBox of collisionBoxes) {
+      if (raycastCollision(ray, collisionBox)) {
+        // 计算射线原点到碰撞盒中心的距离
+        const distance = vec3.distance(ray.origin, collisionBox.center);
+        hitResults.push({ collisionBox, distance });
+      }
+    }
+    
+    // 按距离排序，选择最近的
+    hitResults.sort((a, b) => a.distance - b.distance);
+    
+    if (hitResults.length > 0) {
+      const closestHit = hitResults[0];
+      
+      // 根据碰撞盒ID找到对应的单位或装饰物
+      this.selectByCollisionBoxId(closestHit.collisionBox.id);
+    }
+  }
+  
+  /**
+   * 根据碰撞盒ID选择单位或装饰物
+   */
+  private selectByCollisionBoxId(collisionBoxId: string): void {
+    if (!this.map) return;
+    
+    const mappedObject = this.collisionBoxToObjectMap.get(collisionBoxId);
+    if (mappedObject) {
+      if (mappedObject.type === 'unit') {
+        this.selectedUnits.add(mappedObject.object);
+        this.highlightSelectedUnit(mappedObject.object);
+      } else if (mappedObject.type === 'doodad') {
+        this.selectedDoodads.add(mappedObject.object);
+        this.highlightSelectedDoodad(mappedObject.object);
+      }
+    }
+  }
+  
+  /**
+   * 高亮选中的单位
+   */
+  private highlightSelectedUnit(unit: any): void {
+    // 这里可以改变单位的颜色或应用其他高亮效果
+    if (unit.instance) {
+      // 临时改变顶点颜色作为高亮效果
+      unit.instance.setVertexColor([1, 0.8, 0, 1]); // 金色高亮
+    }
+  }
+  
+  /**
+   * 高亮选中的装饰物
+   */
+  private highlightSelectedDoodad(doodad: any): void {
+    // 这里可以改变装饰物的颜色或应用其他高亮效果
+    if (doodad.instance) {
+      // 临时改变顶点颜色作为高亮效果
+      doodad.instance.setVertexColor([1, 0.8, 0, 1]); // 金色高亮
+    }
+  }
+  
+  /**
+   * 清除选择
+   */
+  clearSelection(): void {
+    // 恢复之前选中的单位的颜色
+    for (const unit of this.selectedUnits) {
+      if (unit.instance) {
+        // 恢复原始颜色
+        unit.instance.setVertexColor([1, 1, 1, 1]); // 恢复为白色
+      }
+    }
+    
+    // 恢复之前选中的装饰物的颜色
+    for (const doodad of this.selectedDoodads) {
+      if (doodad.instance) {
+        // 恢复原始颜色
+        doodad.instance.setVertexColor([1, 1, 1, 1]); // 恢复为白色
+      }
+    }
+    
+    this.selectedUnits.clear();
+    this.selectedDoodads.clear();
+  }
+  
+  /**
+   * 获取当前选中的单位
+   */
+  getSelectedUnits(): any[] {
+    return Array.from(this.selectedUnits);
+  }
+  
+  /**
+   * 获取当前选中的装饰物
+   */
+  getSelectedDoodads(): any[] {
+    return Array.from(this.selectedDoodads);
   }
 }
